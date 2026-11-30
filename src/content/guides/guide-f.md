@@ -1,13 +1,15 @@
 ---
-name: "Guide F"
-location: "Caherdaniel, Co. Kerry"
-languages: ["English", "German"]
+name: Kevin O'Connor
+location: Valentia Island, Co. Kerry
+languages:
+  - English
 contact:
-  email: "guidef@example.com"
-lat: 51.765
-lng: -10.098
+  email: adventuresvalentiaisland@gmail.com
+  phone: "0872217222"
+  instagram: valentiaislandadventures
+photo: /IMG_0305.png
+lat: 51.9309
+lng: -10.3438
 order: 6
 placeholder: true
 ---
-
-Short introduction of the guide: background, favourite sky objects and what guests can expect on a night out with them.
