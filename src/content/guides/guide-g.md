@@ -16,6 +16,6 @@ placeholder: true
 ---
 German living in Ireland. Trained National Tour Guide and Night Sky Guide. 
 
-I love the outdoors, you can find me on a Kayak, SUP, dipping and swimming or by foot around Kerry.
+I love the outdoors, you can find me in a Kayak, on a SUP, dipping and swimming or by foot around Kerry.
 
 Living close to a phenomenal Dark Sky reserve opens so many possibilities. I love the moon and Irish mythology as well as Night Sky Photography.
