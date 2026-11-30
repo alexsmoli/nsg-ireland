@@ -1,6 +1,6 @@
 ---
 name: Jean-Philippe Pierre
-location: Listowel
+location: Listowel, Co. Kerry
 languages:
   - English
   - French
