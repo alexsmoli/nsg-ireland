@@ -8,9 +8,9 @@ contact:
   email: wickedirishtours@gmail.com
   phone: "0838606361"
   instagram: "@wicked_irish_tours"
-photo: /KLAWS Patty Wicke.jpg
-lat: 52.0543
-lng: 9.9467
+photo: /IMG_2242.JPG
+lat: 52.0561861
+lng: 9.9403477
 order: 7
 placeholder: true
 ---
