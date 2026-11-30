@@ -10,7 +10,7 @@ contact:
   instagram: "@wicked_irish_tours"
 photo: /IMG_2242.JPG
 lat: 52.0561861
-lng: 9.9403477
+lng: -9.9403477
 order: 7
 placeholder: true
 ---
