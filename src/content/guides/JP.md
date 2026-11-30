@@ -6,7 +6,7 @@ languages:
   - French
 contact:
   email: jphpierre@hotmail.com
-  phone: +353 (0)86 199 27 60
+  phone: "0861992760"
 photo: /1516235147675 v2.jpg
 lat: 52.446
 lng: -9.4854
