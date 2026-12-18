@@ -8,8 +8,8 @@ contact:
   email: jphpierre@hotmail.com
   phone: "0861992760"
 photo: /1516235147675 v2.jpg
-lat: 52.4464
-lng: -9.485
+lat: 52.44723
+lng: -9.484681
 order: 1
 placeholder: true
 ---
