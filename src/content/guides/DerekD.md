@@ -6,8 +6,8 @@ languages:
 contact:
   email: derekdempsey11@gmail.com
 photo: /Screenshot 2026-11-30 at 5.26.38 PM.png
-lat: 51.827434
-lng: -10.171981
+lat: 51.826706
+lng: -10.171746
 order: 3
 placeholder: true
 ---
