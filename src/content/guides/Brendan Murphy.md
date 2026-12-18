@@ -8,8 +8,8 @@ contact:
   email: bremur61@gmail.com
   phone: "0860563088"
 photo: /My Bio Photo.jpg
-lat: 52.059937
-lng: -9.504427
+lat: 52.0598
+lng: -9.5069
 order: 5
 placeholder: true
 ---
