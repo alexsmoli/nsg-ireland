@@ -9,8 +9,8 @@ contact:
   phone: "0838606361"
   instagram: "@wicked_irish_tours"
 photo: /IMG_2242.JPG
-lat: 52.0561861
-lng: -9.9403477
+lat: 52.0575
+lng: -9.94264
 order: 7
 placeholder: true
 ---
