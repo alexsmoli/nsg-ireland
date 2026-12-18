@@ -10,8 +10,8 @@ contact:
   instagram: "@quiet_adventures_ireland"
   website: https://www.quietadventures.ie
 photo: /Mary.jpg
-lat: 52.1069186
-lng: -9.7867383
+lat: 52.106197
+lng: -9.786788
 order: 2
 placeholder: true
 ---
