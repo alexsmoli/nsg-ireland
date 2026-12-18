@@ -8,8 +8,8 @@ contact:
   phone: ‭0832057548‬
   website: https://www.facebook.com/p/Oileán-Adventures-61560960304013/
 photo: /Screenshot 2026-11-30 at 6.08.52 PM.png
-lat: 51.827434
-lng: -10.171981
+lat: 51.826706
+lng: -10.171746
 order: 4
 placeholder: true
 ---
