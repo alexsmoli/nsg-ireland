@@ -39,6 +39,10 @@ export default defineConfig({
   site: SITE.website,
   base: BASE,
   trailingSlash: "ignore",
+  redirects: {
+    // Old address of the Dark Skies Ireland page
+    "/dark-sky-reserve": `${BASE}/dark-skies-ireland/`,
+  },
   integrations: [
     tailwind({
       applyBaseStyles: false,

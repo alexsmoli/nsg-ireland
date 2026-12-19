@@ -1,0 +1,120 @@
+---
+import { existsSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { withBase } from "@utils/withBase";
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import PageHero from "@components/PageHero.astro";
+import { SITE } from "@config";
+import page from "../data/media.json";
+
+// Texts and downloads are edited in Pages CMS → "Media page" (src/data/media.json)
+type Download = {
+  title: string;
+  description?: string | null;
+  file: string;
+  preview?: string | null;
+};
+
+const url = (path: string) => withBase(encodeURI(path));
+
+const downloads = (page.items as Download[])
+  .filter(item => item.file)
+  .map(item => {
+    const type = item.file.split(".").pop()?.toUpperCase() ?? "";
+    const isImage = /\.(jpe?g|png|webp|avif)$/i.test(item.file);
+    const path = join(process.cwd(), "public", item.file);
+    const bytes = existsSync(path) ? statSync(path).size : 0;
+    const size =
+      bytes >= 1e6
+        ? `${(bytes / 1e6).toFixed(1)} MB`
+        : bytes > 0
+          ? `${Math.ceil(bytes / 1e3)} KB`
+          : "";
+    return {
+      ...item,
+      type,
+      meta: [type, size].filter(Boolean).join(" · "),
+      preview: item.preview || (isImage ? item.file : null),
+    };
+  });
+---
+
+<Layout title={`Media & Downloads | ${SITE.title}`} description={page.seoDescription}>
+  <Header activeNav="media" transparent />
+  <main id="main-content">
+    <PageHero
+      eyebrow={page.hero.eyebrow}
+      title={page.hero.title}
+      intro={page.hero.intro}
+    />
+
+    <section class="container-wide py-16 sm:py-24">
+      {
+        downloads.length > 0 ? (
+          <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {downloads.map(item => (
+              <li class="download card-glass">
+                <div class="preview">
+                  {item.preview ? (
+                    <img src={url(item.preview)} alt="" loading="lazy" />
+                  ) : (
+                    <span aria-hidden="true">{item.type}</span>
+                  )}
+                </div>
+                <div class="text">
+                  <h2>{item.title}</h2>
+                  <p class="meta">{item.meta}</p>
+                  {item.description && <p class="desc">{item.description}</p>}
+                  <a href={url(item.file)} class="btn-primary" download>
+                    {page.button}
+                    <span class="sr-only">: {item.title}</span>
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="card-glass max-w-2xl p-6 sm:p-8">
+            <p class="text-lg leading-relaxed text-white/80">{page.emptyText}</p>
+            <a href={withBase("/contact/")} class="btn-ghost mt-6">
+              {page.emptyButton}
+            </a>
+          </div>
+        )
+      }
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .download {
+    @apply flex flex-col overflow-hidden;
+  }
+  .preview {
+    @apply flex aspect-[4/3] items-center justify-center overflow-hidden bg-night-950/60;
+  }
+  .preview img {
+    @apply h-full w-full object-contain;
+  }
+  .preview span {
+    @apply font-display text-3xl font-bold text-white/60;
+  }
+  .text {
+    @apply flex flex-1 flex-col items-start p-5;
+  }
+  h2 {
+    @apply text-xl font-bold text-white;
+  }
+  .meta {
+    @apply mt-1 text-sm text-white/60;
+  }
+  .desc {
+    @apply mb-5 mt-3 text-sm leading-relaxed text-white/75;
+  }
+  .text a {
+    @apply mt-auto;
+  }
+</style>

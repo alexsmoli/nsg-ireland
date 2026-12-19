@@ -43,9 +43,16 @@ const pins = guides.map(({ slug, data }) => ({
   }
   .map-activate {
     @apply absolute inset-1.5 z-[500] flex items-end justify-center rounded-[1.25rem] pb-6;
+    /* Only the label takes taps, so pins and zoom stay reachable underneath */
+    pointer-events: none;
     background: linear-gradient(180deg, transparent 55%, rgba(4, 8, 13, 0.75));
   }
+  /* The flex above would otherwise override the hidden attribute */
+  .map-activate[hidden] {
+    display: none;
+  }
   .map-activate span {
+    pointer-events: auto;
     @apply rounded-full border border-white/40 bg-night-900/90 px-5 py-3 font-display text-sm font-semibold text-white backdrop-blur;
   }
   .guide-map :global(.night-tiles) {
@@ -78,6 +85,12 @@ const pins = guides.map(({ slug, data }) => ({
     box-shadow:
       0 0 0 6px rgba(244, 199, 107, 0.25),
       0 0 18px rgba(244, 199, 107, 0.8);
+  }
+  .guide-map :global(.star-pin .count) {
+    @apply flex h-7 w-7 items-center justify-center font-display text-sm font-bold text-night-950;
+  }
+  .guide-map :global(.popup-guide + .popup-guide) {
+    @apply mt-2 border-t border-white/15 pt-2;
   }
   .guide-map :global(.star-pin:hover span),
   .guide-map :global(.star-pin:focus-visible span) {
@@ -131,22 +144,42 @@ const pins = guides.map(({ slug, data }) => ({
       className: "night-tiles",
     }).addTo(map);
 
-    const icon = L.divIcon({ className: "star-pin", html: "<span></span>", iconSize: [44, 44] });
-    const markers = pins.map(pin =>
-      L.marker([pin.lat, pin.lng], { icon, title: pin.name, alt: pin.name })
+    // Guides at the same spot share one pin, otherwise only the top one is reachable
+    const places = new Map<string, Pin[]>();
+    pins.forEach(pin => {
+      const key = `${pin.lat.toFixed(3)},${pin.lng.toFixed(3)}`;
+      places.set(key, [...(places.get(key) ?? []), pin]);
+    });
+
+    const markers = [...places.values()].map(group => {
+      const names = group.map(pin => pin.name).join(", ");
+      const icon = L.divIcon({
+        className: "star-pin",
+        html: group.length > 1 ? `<span class="count">${group.length}</span>` : "<span></span>",
+        iconSize: [44, 44],
+      });
+      return L.marker([group[0].lat, group[0].lng], { icon, title: names, alt: names })
         .bindPopup(
-          `<strong>${escape(pin.name)}</strong><br>${escape(pin.location)}<br><a href="${linkBase}#${pin.slug}">View guide →</a>`
+          group
+            .map(
+              pin =>
+                `<div class="popup-guide"><strong>${escape(pin.name)}</strong><br>${escape(pin.location)}<br><a href="${linkBase}#${pin.slug}">View guide →</a></div>`
+            )
+            .join("")
         )
-        .addTo(map)
-    );
+        .addTo(map);
+    });
 
     const activate = el.parentElement?.querySelector<HTMLButtonElement>(".map-activate");
     if (touch && activate) {
       activate.hidden = false;
-      activate.addEventListener("click", () => {
+      const enable = () => {
         map.dragging.enable();
         activate.hidden = true;
-      });
+      };
+      activate.addEventListener("click", enable);
+      // Using a pin, the zoom buttons or the map itself also unlocks it
+      el.addEventListener("click", enable, { capture: true, once: true });
     }
 
     const fit = () => {

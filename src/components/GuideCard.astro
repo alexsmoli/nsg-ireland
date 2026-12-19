@@ -8,9 +8,11 @@ export interface Props {
   showBio?: boolean;
   /** Small avatar next to the name on phones instead of a full-width photo */
   compact?: boolean;
+  /** Text of the link to the full profile on the Guides page; no link when empty */
+  moreLabel?: string;
 }
 
-const { guide, showBio = false, compact = false } = Astro.props;
+const { guide, showBio = false, compact = false, moreLabel } = Astro.props;
 const { name, location, languages, contact, photo } = guide.data;
 const { Content } = showBio ? await guide.render() : { Content: null };
 const contactLinks = guideContactLinks(contact, name);
@@ -83,6 +85,17 @@ const ICONS = {
         </ul>
       )
     }
+    {
+      moreLabel && (
+        <a
+          href={withBase(`/guides/#${guide.slug}`)}
+          class="more"
+          aria-label={`${moreLabel}: ${name}`}
+        >
+          {moreLabel} <span aria-hidden="true">→</span>
+        </a>
+      )
+    }
   </div>
 </article>
 
@@ -90,6 +103,12 @@ const ICONS = {
   .guide-card {
     scroll-margin-top: 6rem;
     @apply grid h-full grid-cols-1 grid-rows-[auto_auto_1fr] overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-aurora/40;
+  }
+  .guide-card:target {
+    @apply border-star/70;
+  }
+  .more {
+    @apply mt-3 inline-flex min-h-[44px] w-fit items-center gap-1.5 font-display font-semibold text-star transition hover:text-aurora;
   }
   .photo {
     @apply relative aspect-[4/3] overflow-hidden;

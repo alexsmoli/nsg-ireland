@@ -38,7 +38,8 @@
     "title": "Meet your Night Sky Guides",
     "intro": "{count} trained local guides across Kerry — pick the one nearest to you or the one who speaks your language.",
     "button": "All guides",
-    "mapTitle": "Where our guides are"
+    "mapTitle": "Where our guides are",
+    "cardLink": "See more"
   },
   "reserve": {
     "eyebrow": "Wild Atlantic Way",
@@ -82,10 +83,10 @@
       }
     ]
   },
-  "news": {
-    "eyebrow": "News",
+  "instagram": {
+    "eyebrow": "Instagram",
     "title": "Latest from the dark side",
-    "button": "All news"
+    "button": "Follow us"
   },
   "cta": {
     "eyebrow": "Become a member",

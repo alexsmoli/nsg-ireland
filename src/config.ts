@@ -18,8 +18,8 @@ export const CONTACT = settings.contact;
 export const NAV_LINKS = [
   { href: "/about/", label: "About Us", key: "about" },
   { href: "/guides/", label: "Our Guides", key: "guides" },
-  { href: "/dark-sky-reserve/", label: "Dark Sky Reserve", key: "reserve" },
-  { href: "/posts/", label: "News", key: "posts" },
+  { href: "/dark-skies-ireland/", label: "Dark Skies Ireland", key: "reserve" },
+  { href: "/media/", label: "Media", key: "media" },
   { href: "/membership/", label: "Membership", key: "membership" },
   { href: "/contact/", label: "Contact", key: "contact" },
 ] as const;

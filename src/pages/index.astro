@@ -4,18 +4,18 @@ import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
-import Card from "@components/Card";
 import Logo from "@components/Logo.astro";
 import Starfield from "@components/Starfield.astro";
 import Mountains from "@components/Mountains.astro";
 import GuideCard from "@components/GuideCard.astro";
 import GuideMap from "@components/GuideMap.astro";
-import getSortedPosts from "@utils/getSortedPosts";
+import { getInstagramPosts } from "@utils/instagram";
 import { CONTACT } from "@config";
+import settings from "../data/settings.json";
 import { withBaseHtml } from "@utils/withBase";
 import home from "../data/home.json";
 
-const posts = getSortedPosts(await getCollection("blog")).slice(0, 3);
+const posts = await getInstagramPosts();
 const guides = (await getCollection("guides")).sort(
   (a, b) => a.data.order - b.data.order
 );
@@ -27,7 +27,7 @@ const ICONS: Record<string, string> = {
   milkyway: "M3 18C8 14 10 6 21 5M5 20c5-2 9-8 16-9",
   book: "M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zm16 0h-4a3 3 0 0 0-3 3",
 };
-const { hero, intro, experiences, reserve, steps, news, cta } = home;
+const { hero, intro, experiences, reserve, steps, instagram, cta } = home;
 const guidesText = home.guides;
 ---
 
@@ -44,7 +44,7 @@ const guidesText = home.guides;
         <p class="hero-sub">{hero.subtitle}</p>
         <div class="hero-ctas">
           <a href="#guides" class="btn-primary">{hero.primaryButton}</a>
-          <a href={withBase("/dark-sky-reserve/")} class="btn-ghost"
+          <a href={withBase("/dark-skies-ireland/")} class="btn-ghost"
             >{hero.secondaryButton}</a
           >
         </div>
@@ -107,7 +107,7 @@ const guidesText = home.guides;
         {
           guides.map(guide => (
             <li class="guide-slide">
-              <GuideCard guide={guide} />
+              <GuideCard guide={guide} moreLabel={guidesText.cardLink} />
             </li>
           ))
         }
@@ -137,7 +137,7 @@ const guidesText = home.guides;
             class="rich mt-6 leading-relaxed text-white/80"
             set:html={withBaseHtml(reserve.body)}
           />
-          <a href={withBase("/dark-sky-reserve/")} class="btn-primary mt-8">
+          <a href={withBase("/dark-skies-ireland/")} class="btn-primary mt-8">
             {reserve.button}
           </a>
         </div>
@@ -176,40 +176,6 @@ const guidesText = home.guides;
       </div>
     </section>
 
-    <!-- News -->
-    {
-      posts.length > 0 && (
-        <section class="section news">
-          <div class="container-wide section-head">
-            <div>
-              <p class="eyebrow">{news.eyebrow}</p>
-              <h2 class="section-title">{news.title}</h2>
-            </div>
-            <a
-              href={withBase("/posts/")}
-              class="btn-ghost hidden sm:inline-flex"
-            >
-              {news.button}
-            </a>
-          </div>
-          <ul class="container-wide news-grid">
-            {posts.map(({ data, slug }) => (
-              <Card
-                href={withBase(`/posts/${slug}/`)}
-                frontmatter={data}
-                secHeading={false}
-              />
-            ))}
-          </ul>
-          <div class="container-wide mt-6 sm:hidden">
-            <a href={withBase("/posts/")} class="btn-ghost w-full">
-              {news.button}
-            </a>
-          </div>
-        </section>
-      )
-    }
-
     <!-- CTA -->
     <section class="section">
       <div class="container-wide">
@@ -230,6 +196,58 @@ const guidesText = home.guides;
         </div>
       </div>
     </section>
+
+    <!-- Instagram: hidden until a feed is connected in Pages CMS → "Site settings" -->
+    {
+      posts.length > 0 && (
+        <section class="section pt-0 sm:pt-0">
+          <div class="container-wide section-head">
+            <div>
+              <p class="eyebrow">{instagram.eyebrow}</p>
+              <h2 class="section-title">{instagram.title}</h2>
+            </div>
+            {settings.socials.instagram && (
+              <a
+                href={settings.socials.instagram}
+                class="btn-ghost shrink-0"
+                target="_blank"
+                rel="noopener"
+              >
+                {instagram.button}
+              </a>
+            )}
+          </div>
+          <ul class="container-wide insta-grid">
+            {posts.map(post => (
+              <li>
+                <a
+                  href={post.permalink}
+                  class="insta-post card-glass"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <img
+                    src={withBase(`/instagram/${post.id}.webp`)}
+                    alt={post.alt}
+                    loading="lazy"
+                  />
+                  <div>
+                    <time datetime={post.date.toISOString()}>
+                      {post.date.toLocaleDateString("en-IE", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      })}
+                    </time>
+                    {post.caption && <p>{post.caption}</p>}
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </main>
 
   <Footer />
@@ -410,9 +428,24 @@ const guidesText = home.guides;
     @apply mt-2 text-white/75;
   }
 
-  /* News */
-  .news-grid {
-    @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
+  /* Instagram */
+  .insta-grid {
+    @apply grid gap-4 sm:grid-cols-3;
+  }
+  .insta-post {
+    @apply block h-full overflow-hidden transition hover:-translate-y-1 hover:border-aurora/40;
+  }
+  .insta-post img {
+    @apply aspect-square w-full object-cover;
+  }
+  .insta-post div {
+    @apply p-5;
+  }
+  .insta-post time {
+    @apply text-xs text-white/60;
+  }
+  .insta-post p {
+    @apply mt-2 line-clamp-3 text-sm leading-relaxed text-white/80;
   }
 
   /* CTA */
@@ -444,6 +477,18 @@ const guidesText = home.guides;
 <script>
   const scroller = document.getElementById("guide-scroller");
   const buttons = document.querySelectorAll<HTMLButtonElement>(".scroll-btn");
+
+  // New random order on every visit, so each guide gets a turn at the front
+  if (scroller) {
+    const slides = [...scroller.children];
+    for (let i = slides.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [slides[i], slides[j]] = [slides[j], slides[i]];
+    }
+    scroller.append(...slides);
+    scroller.scrollLeft = 0;
+  }
+
   const update = () => {
     if (!scroller) return;
     const max = scroller.scrollWidth - scroller.clientWidth - 4;

@@ -1,0 +1,151 @@
+---
+import { withBase } from "@utils/withBase";
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import PageHero from "@components/PageHero.astro";
+import { SITE } from "@config";
+import { withBaseHtml } from "@utils/withBase";
+import { slugifyStr } from "@utils/slugify";
+import page from "../data/reserve.json";
+
+// All texts are edited in Pages CMS → "Dark Skies Ireland page" (src/data/reserve.json)
+---
+
+<Layout
+  title={`Dark Skies Ireland: Kerry & Mayo | ${SITE.title}`}
+  description={page.seoDescription}
+>
+  <Header activeNav="reserve" transparent />
+  <main id="main-content">
+    <PageHero
+      eyebrow={page.hero.eyebrow}
+      title={page.hero.title}
+      intro={page.hero.intro}
+    >
+      <div class="mt-8 flex flex-col items-start gap-3 sm:flex-row">
+        {
+          page.places.map(place => (
+            <a href={`#${slugifyStr(place.title)}`} class="btn-ghost">
+              {place.title}
+            </a>
+          ))
+        }
+      </div>
+    </PageHero>
+
+    {
+      page.places.map(place => (
+        <article id={slugifyStr(place.title)} class="place">
+          <div class="container-wide pt-16 sm:pt-24">
+            <p class="eyebrow">{place.eyebrow}</p>
+            <h2 class="section-title">{place.title}</h2>
+            <p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/80">
+              {place.intro}
+            </p>
+          </div>
+
+          <div class="container-wide grid gap-12 py-12 sm:py-16 lg:grid-cols-[1.3fr_1fr]">
+            <div>
+              <div
+                class="space-y-5 text-lg leading-relaxed text-white/80"
+                set:html={withBaseHtml(place.body)}
+              />
+              {place.website && (
+                <a
+                  href={place.website}
+                  class="btn-ghost mt-8"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Visit website
+                  <span class="sr-only"> of {place.title}</span>
+                </a>
+              )}
+            </div>
+            <aside class="card-glass self-start p-6 sm:p-8">
+              <p class="eyebrow">{place.atAGlance.title}</p>
+              <dl class="mt-5 space-y-4">
+                {place.atAGlance.items.map(item => (
+                  <div>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          </div>
+
+          <div class="bg-[#050d0f] py-16 sm:py-24">
+            <div class="container-wide">
+              <p class="eyebrow">{place.highlights.eyebrow}</p>
+              <h3 class="section-title">{place.highlights.title}</h3>
+              <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+                {place.highlights.items.map(item => (
+                  <li class="card-glass p-6">
+                    <h4 class="text-xl font-bold text-white">{item.title}</h4>
+                    <p class="mt-2 text-white/70">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+
+    <section class="container-wide py-16 sm:py-24">
+      <p class="eyebrow">{page.tips.eyebrow}</p>
+      <h2 class="section-title">{page.tips.title}</h2>
+      <ol class="tips">
+        {
+          page.tips.items.map(({ title, text }, i) => (
+            <li>
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="mt-12 flex flex-col gap-3 sm:flex-row">
+        <a href={withBase("/guides/")} class="btn-primary"
+          >{page.primaryButton}</a
+        >
+        <a href={withBase("/contact/")} class="btn-ghost"
+          >{page.secondaryButton}</a
+        >
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .place {
+    scroll-margin-top: 3rem;
+  }
+  dt {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-white/50;
+  }
+  dd {
+    @apply mt-0.5 font-display text-lg font-semibold text-white;
+  }
+  .tips {
+    @apply mt-10 grid gap-6 sm:grid-cols-2;
+  }
+  .tips li {
+    @apply flex gap-4;
+  }
+  .tips span {
+    @apply font-display text-3xl font-extrabold text-star/80;
+  }
+  .tips h3 {
+    @apply text-lg font-bold text-white;
+  }
+  .tips p {
+    @apply mt-1 text-white/70;
+  }
+</style>
