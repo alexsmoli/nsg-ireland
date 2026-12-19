@@ -12,4 +12,4 @@ lng: -9.06306
 order: 8
 placeholder: true
 ---
-An engineer by profession. Now in semi-retirement, self-employed as Driver/ Tour Guide with Regional , National  and Night Sky Tour Guiding badges. Ireland, History, Culture, Mythology and Nature are all of very keen interest to me and I try to use storytelling as much as possible when travelling with visitors to help bring some greater engagement to those areas.
+An engineer by profession. Now in semi-retirement, self-employed as Driver/Tour Guide with Regional, National and Night Sky Tour Guiding badges. Ireland, History, Culture, Mythology and Nature are all of very keen interest to me and I try to use storytelling as much as possible when travelling with visitors to help bring some greater engagement to those areas.
