@@ -4,6 +4,7 @@ import { CONTACT, NAV_LINKS, SITE } from "@config";
 import Logo from "./Logo.astro";
 import Socials from "./Socials.astro";
 import settings from "../data/settings.json";
+import { PHOTO_CREDITS } from "../photos";
 
 const currentYear = new Date().getFullYear();
 
@@ -56,6 +57,23 @@ const { noMarginTop = false } = Astro.props;
     <span>&copy; {currentYear} {SITE.title}</span>
     <span>{settings.footer.bottomLine}</span>
   </div>
+  {
+    PHOTO_CREDITS.length > 0 && (
+      <p class="container-wide credits">
+        Photos (cropped):{" "}
+        {PHOTO_CREDITS.map((photo, i) => (
+          <Fragment>
+            {i > 0 && "; "}
+            {photo.page ? <a href={photo.page}>{photo.title || "Photo"}</a> : photo.title || "Photo"}
+            {" by "}
+            {photo.author}
+            {photo.license && ", "}
+            {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license}
+          </Fragment>
+        ))}
+      </p>
+    )
+  }
 </footer>
 
 <style>
@@ -80,6 +98,12 @@ const { noMarginTop = false } = Astro.props;
   }
   .footer-bottom {
     @apply mt-12 flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row sm:justify-between;
+  }
+  .credits {
+    @apply pb-6 text-xs text-white/60;
+  }
+  .credits :global(a) {
+    @apply underline underline-offset-2 hover:text-aurora;
   }
   .site-footer :global(.social-icons) {
     @apply mt-4 justify-start;

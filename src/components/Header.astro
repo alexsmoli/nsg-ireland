@@ -100,19 +100,20 @@ const { activeNav, transparent = false } = Astro.props;
     @apply flex h-16 items-center justify-between gap-4 lg:h-20;
   }
   .brand {
-    @apply flex min-h-[48px] items-center gap-3 rounded-xl text-white;
+    @apply flex min-h-[48px] items-center gap-3 rounded-xl text-aurora;
   }
   .brand :global(.brand-mark) {
-    @apply h-9 w-auto text-aurora lg:h-11;
+    @apply h-9 w-auto lg:h-11;
   }
   .brand-text {
     @apply flex flex-col leading-none;
   }
   .brand-title {
-    @apply font-display text-base font-bold tracking-wide sm:text-lg;
+    @apply font-display text-lg font-extrabold leading-none sm:text-xl;
+    letter-spacing: -0.017em;
   }
   .brand-sub {
-    @apply mt-1 font-display text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-star;
+    @apply mt-0.5 font-display text-base font-semibold leading-none;
   }
 
   .desktop-nav {

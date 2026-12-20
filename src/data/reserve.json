@@ -1,13 +1,11 @@
 {
   "seoDescription": "Discover Ireland’s dark sky places: the Kerry International Dark Sky Reserve and Mayo Dark Sky Park on the Wild Atlantic Way.",
   "hero": {
-    "eyebrow": "Wild Atlantic Way",
     "title": "Dark Skies Ireland",
     "intro": "Two places on Ireland’s Atlantic coast are internationally recognised for their exceptionally dark night skies: one in Kerry, one in Mayo."
   },
   "places": [
     {
-      "eyebrow": "Gold Tier · Wild Atlantic Way",
       "title": "Kerry International Dark Sky Reserve",
       "intro": "Some of the darkest and most spectacular night skies in the world — right on Ireland’s Wild Atlantic Way.",
       "body": "<p>Located along Ireland’s stunning Wild Atlantic Way, the Kerry International Dark Sky Reserve is the only Gold Tier dark sky reserve in the Northern Hemisphere and offers some of the darkest and most spectacular night skies in the world.</p><p>Far from the glow of city lights, visitors can admire countless stars, spot constellations, and experience the Milky Way stretching across the sky. It’s a magical destination for stargazers, nature lovers, and anyone wishing to discover the wonders of the universe.</p>",
@@ -34,7 +32,6 @@
         ]
       },
       "highlights": {
-        "eyebrow": "Why it’s special",
         "title": "A sky like our ancestors saw it",
         "items": [
           {
@@ -57,7 +54,6 @@
       }
     },
     {
-      "eyebrow": "Gold Tier · Wild Nephin National Park",
       "title": "Mayo Dark Sky Park",
       "intro": "Ireland’s first International Dark Sky Park — a wild, unlit landscape between the Nephin mountains and the Atlantic.",
       "body": "<p>Mayo Dark Sky Park covers the lands of Wild Nephin National Park in the north-west of Co. Mayo, a protected landscape of mountains, forest and Atlantic blanket bog. It was recognised as a Gold Tier International Dark Sky Park in 2016.</p><p>Three signature viewing sites make it easy to get started, from the visitor centre in Ballycroy to a remote stone bothy deep in the park. The park is free to visit, by day and by night.</p>",
@@ -84,7 +80,6 @@
         ]
       },
       "highlights": {
-        "eyebrow": "Why it’s special",
         "title": "Wild, remote and wonderfully dark",
         "items": [
           {
@@ -108,7 +103,6 @@
     }
   ],
   "tips": {
-    "eyebrow": "Before you go",
     "title": "Stargazing tips",
     "items": [
       {

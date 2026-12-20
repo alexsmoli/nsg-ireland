@@ -14,7 +14,6 @@ content:
         label: Hero (top of the page)
         type: object
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string, required: true }
           - { name: subtitle, label: Subtitle, type: text }
           - { name: primaryButton, label: Yellow button (jumps to guides), type: string }
@@ -23,7 +22,6 @@ content:
         label: Intro
         type: object
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
       - name: experiences
@@ -34,32 +32,20 @@ content:
             collapsed: true
             summary: "{title}"
         fields:
-          - name: icon
-            label: Icon
-            type: select
-            options:
-              values:
-                - { name: star, label: Star }
-                - { name: planet, label: Planet }
-                - { name: milkyway, label: Milky Way }
-                - { name: book, label: Book / stories }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
       - name: guides
         label: Guides section
         type: object
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: intro, label: "Intro ({count} = number of guides)", type: text }
           - { name: button, label: Button, type: string }
-          - { name: cardLink, label: Link on each guide card, type: string }
           - { name: mapTitle, label: Map title, type: string }
       - name: reserve
         label: Dark Sky Reserve section
         type: object
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: body, label: Text, type: rich-text }
           - { name: button, label: Button, type: string }
@@ -73,38 +59,79 @@ content:
             fields:
               - { name: value, label: Big value, type: string }
               - { name: label, label: Label, type: string }
-      - name: steps
-        label: "Steps (\"Three steps to the stars\")"
-        type: object
-        fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
-          - { name: title, label: Title, type: string }
-          - name: items
-            label: Steps
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{title}"
-            fields:
-              - { name: title, label: Title, type: string }
-              - { name: text, label: Text, type: text }
       - name: instagram
         label: Instagram section (shows once a feed is connected in Site settings)
         type: object
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: button, label: Button, type: string }
       - name: cta
         label: Membership box (bottom)
         type: object
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
           - { name: primaryButton, label: Yellow button (Membership page), type: string }
           - { name: secondaryButton, label: Outline button (email), type: string }
+
+  - name: faq
+    label: FAQ (on the home page)
+    type: file
+    path: src/data/faq.json
+    format: json
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: items
+        label: Questions
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{question}"
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: answer, label: Answer, type: text, required: true }
+
+  - name: photos
+    label: Photos (hero and reserve)
+    type: file
+    path: src/data/photos.json
+    format: json
+    fields:
+      - name: hero
+        label: Hero photo (home page and top of all other pages)
+        type: object
+        fields:
+          - { name: image, label: "Photo (landscape, at least 2000 px wide)", type: image, required: true, options: { input: public/assets/photos, output: /assets/photos } }
+          - { name: alt, label: Description for screen readers, type: string }
+          - { name: focusX, label: "Focus left to right (0 = left, 50 = middle, 100 = right)", type: number }
+          - { name: focusY, label: "Focus top to bottom (0 = top, 50 = middle, 100 = bottom)", type: number }
+          - name: credit
+            label: Photo credit in the footer (leave the photographer empty to hide it)
+            type: object
+            fields:
+              - { name: title, label: Photo title, type: string }
+              - { name: author, label: Photographer, type: string }
+              - { name: page, label: Link to the photo, type: string }
+              - { name: license, label: Licence, type: string }
+              - { name: licenseUrl, label: Link to the licence, type: string }
+      - name: reserve
+        label: Photo next to the reserve text (home page)
+        type: object
+        fields:
+          - { name: image, label: "Photo (landscape, at least 2000 px wide)", type: image, required: true, options: { input: public/assets/photos, output: /assets/photos } }
+          - { name: alt, label: Description for screen readers, type: string }
+          - { name: focusX, label: "Focus left to right (0 = left, 50 = middle, 100 = right)", type: number }
+          - { name: focusY, label: "Focus top to bottom (0 = top, 50 = middle, 100 = bottom)", type: number }
+          - name: credit
+            label: Photo credit in the footer (leave the photographer empty to hide it)
+            type: object
+            fields:
+              - { name: title, label: Photo title, type: string }
+              - { name: author, label: Photographer, type: string }
+              - { name: page, label: Link to the photo, type: string }
+              - { name: license, label: Licence, type: string }
+              - { name: licenseUrl, label: Link to the licence, type: string }
 
   - name: about
     label: About page
@@ -112,12 +139,10 @@ content:
     path: src/pages/about.md
     fields:
       - { name: layout, type: string, hidden: true, default: "../layouts/AboutLayout.astro" }
-      - { name: eyebrow, label: Small line above the title, type: string }
       - { name: title, label: Title, type: string }
       - { name: intro, label: Intro, type: text }
       - { name: description, label: SEO description, type: text }
       - { name: body, label: Body, type: rich-text, options: { input: public/assets, output: /assets } }
-      - { name: guidesEyebrow, label: Guides section – small line, type: string }
       - { name: guidesTitle, label: Guides section – title, type: string }
       - { name: guidesButton, label: "Guides section – button ({count} = number of guides)", type: string }
 
@@ -132,7 +157,6 @@ content:
         label: Hero
         type: object
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: intro, label: Intro, type: text }
       - name: map
@@ -155,7 +179,6 @@ content:
         label: Hero
         type: object
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: intro, label: Intro, type: text }
       - name: places
@@ -166,7 +189,6 @@ content:
             collapsed: true
             summary: "{title}"
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: intro, label: Intro, type: text }
           - { name: website, label: Website (leave empty to hide), type: string }
@@ -190,7 +212,6 @@ content:
             label: Highlights
             type: object
             fields:
-              - { name: eyebrow, label: Small line above the title, type: string }
               - { name: title, label: Title, type: string }
               - name: items
                 label: Tiles
@@ -206,7 +227,6 @@ content:
         label: Stargazing tips
         type: object
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string }
           - name: items
             label: Tips
@@ -232,7 +252,6 @@ content:
         label: Hero
         type: object
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: intro, label: Intro, type: text }
       - name: items
@@ -262,7 +281,6 @@ content:
         label: Hero
         type: object
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: intro, label: Intro, type: text }
       - { name: benefitsTitle, label: Benefits – title, type: string }
@@ -287,7 +305,6 @@ content:
         label: Hero
         type: object
         fields:
-          - { name: eyebrow, label: Small line above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: intro, label: Intro, type: text }
       - name: bookingTile

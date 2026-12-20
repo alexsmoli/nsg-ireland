@@ -16,7 +16,6 @@ import page from "../data/contact.json";
   <Header activeNav="contact" transparent />
   <main id="main-content">
     <PageHero
-      eyebrow={page.hero.eyebrow}
       title={page.hero.title}
       intro={page.hero.intro}
     />
@@ -24,23 +23,25 @@ import page from "../data/contact.json";
     <section
       class="container-wide grid gap-8 py-16 sm:py-24 lg:grid-cols-[1fr_1.4fr]"
     >
-      <div class="space-y-4">
-        <a href={`mailto:${CONTACT.email}`} class="contact-tile card-glass">
+      <div>
+        <div class="ruled mb-6">
+        <a href={`mailto:${CONTACT.email}`} class="contact-tile">
           <span class="label">Email</span>
           <span class="value">{CONTACT.email}</span>
         </a>
         {
           CONTACT.phone && (
-            <a href={`tel:${CONTACT.phone}`} class="contact-tile card-glass">
+            <a href={`tel:${CONTACT.phone}`} class="contact-tile">
               <span class="label">Phone</span>
               <span class="value">{CONTACT.phone}</span>
             </a>
           )
         }
-        <a href={withBase("/guides/")} class="contact-tile card-glass">
+        <a href={withBase("/guides/")} class="contact-tile">
           <span class="label">{page.bookingTile.label}</span>
           <span class="value">{page.bookingTile.value}</span>
         </a>
+        </div>
         <Socials />
       </div>
 
@@ -72,13 +73,16 @@ import page from "../data/contact.json";
 
 <style>
   .contact-tile {
-    @apply flex flex-col p-5 transition hover:border-aurora/40;
+    @apply flex flex-col transition;
   }
   .label {
-    @apply text-xs font-semibold uppercase tracking-[0.18em] text-white/50;
+    @apply text-sm text-white/70;
   }
   .value {
-    @apply mt-1 break-words font-display text-lg font-semibold text-white;
+    @apply mt-1 break-words text-lg font-semibold text-white transition;
+  }
+  .contact-tile:hover .value {
+    @apply text-aurora;
   }
   .contact-form {
     @apply flex flex-col gap-5 p-6 sm:p-8;

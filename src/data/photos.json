@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "image": "/assets/photos/lough-tay.webp",
+    "alt": "The Milky Way above Lough Tay and its green hills, Co. Wicklow",
+    "focusX": 64,
+    "focusY": 70,
+    "credit": {
+      "title": "Lough Tay",
+      "author": "AstroAnthony",
+      "page": "https://commons.wikimedia.org/wiki/File:Milky_way_Lough_Tay.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "reserve": {
+    "image": "/assets/photos/ross-castle.webp",
+    "alt": "Ross Castle in Killarney, Co. Kerry, lit up under a starry sky",
+    "focusX": 30,
+    "focusY": 60,
+    "credit": {
+      "title": "Ross Castle",
+      "author": "Christopher Fitzgerald",
+      "page": "https://commons.wikimedia.org/wiki/File:CF_Ross_Castle_at_Night.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  }
+}

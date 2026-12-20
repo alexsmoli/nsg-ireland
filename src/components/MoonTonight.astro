@@ -1,0 +1,57 @@
+---
+// Tonight's moon and the next new moon, worked out in the visitor's browser.
+---
+
+<p class="moon" id="moon-tonight" hidden>
+  <svg viewBox="-11 -11 22 22" aria-hidden="true">
+    <circle r="10"></circle>
+    <path></path>
+  </svg>
+  <span></span>
+</p>
+
+<style>
+  .moon {
+    @apply flex items-center gap-3 text-sm text-white/85 sm:text-base;
+  }
+  .moon[hidden] {
+    display: none;
+  }
+  svg {
+    @apply h-8 w-8 shrink-0;
+  }
+  circle {
+    fill: rgba(255, 255, 255, 0.16);
+  }
+  path {
+    @apply fill-star;
+  }
+</style>
+
+<script>
+  import { moonAt, nextNewMoon } from "@utils/moon";
+
+  const el = document.getElementById("moon-tonight");
+  if (el) {
+    const tonight = new Date();
+    tonight.setHours(22, 0, 0, 0);
+    const { lit, waxing, name } = moonAt(tonight);
+    const darkest = nextNewMoon(new Date()).toLocaleDateString("en-IE", {
+      day: "numeric",
+      month: "long",
+      timeZone: "Europe/Dublin",
+    });
+
+    const path = el.querySelector("path");
+    path?.setAttribute(
+      "d",
+      `M0 -10A10 10 0 0 1 0 10A${Math.abs(1 - 2 * lit) * 10} 10 0 0 ${lit < 0.5 ? 0 : 1} 0 -10Z`
+    );
+    if (!waxing) path?.setAttribute("transform", "scale(-1 1)");
+
+    const text = el.querySelector("span");
+    if (text)
+      text.textContent = `Moon tonight: ${name}, ${Math.round(lit * 100)}% lit. Darkest skies around ${darkest}.`;
+    el.hidden = false;
+  }
+</script>

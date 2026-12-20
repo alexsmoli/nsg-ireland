@@ -1,0 +1,21 @@
+{
+  "title": "Plan your tour",
+  "items": [
+    {
+      "question": "How do I arrange a walk?",
+      "answer": "Email a local guide with your dates, group size and where you’re staying. Agree on a price, meeting point and duration before you set out."
+    },
+    {
+      "question": "What if it’s cloudy?",
+      "answer": "Ask your guide when they’ll check the forecast and whether you can change dates if the sky closes in."
+    },
+    {
+      "question": "Do I need a telescope?",
+      "answer": "No. You can learn to recognise constellations with the naked eye. If you’d like to use a telescope, ask your guide what equipment they bring."
+    },
+    {
+      "question": "What should I wear?",
+      "answer": "Bring warm layers, a windproof jacket and sturdy shoes. You’ll spend time standing still, even on a short walk."
+    }
+  ]
+}

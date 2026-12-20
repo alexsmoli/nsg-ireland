@@ -1,38 +1,61 @@
 ---
-import Starfield from "./Starfield.astro";
-import Mountains from "./Mountains.astro";
+import { PHOTOS } from "../photos";
 
 export interface Props {
-  eyebrow?: string;
   title: string;
   intro?: string;
+  /** Which part of the photo shows (CSS object-position) */
+  position?: string;
 }
 
-const { eyebrow, title, intro } = Astro.props;
+const { title, intro, position = PHOTOS.hero.position } = Astro.props;
 ---
 
 <section class="page-hero">
-  <Starfield density={0.8} />
+  <img
+    src={PHOTOS.hero.src}
+    alt=""
+    fetchpriority="high"
+    style={`object-position: ${position}`}
+  />
   <div class="container-wide content">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
     {intro && <p class="intro">{intro}</p>}
     <slot />
   </div>
-  <Mountains stargazer={false} />
 </section>
 
 <style>
   .page-hero {
-    @apply relative flex min-h-[52svh] items-end overflow-hidden pb-28 pt-32 sm:min-h-[60vh] sm:pb-36;
+    @apply relative flex min-h-[46svh] items-end overflow-hidden pb-12 pt-32 sm:min-h-[54svh] sm:pb-16;
+  }
+  img {
+    @apply absolute inset-0 h-full w-full object-cover;
+  }
+  /* Keeps navigation and text readable without hiding the Milky Way */
+  .page-hero::after {
+    content: "";
+    @apply absolute inset-0;
+    background:
+      linear-gradient(180deg, rgba(4, 8, 13, 0.65), transparent 35%),
+      linear-gradient(0deg, rgb(7, 17, 26) 2%, rgba(7, 17, 26, 0.6) 45%, transparent);
+  }
+  @media (min-width: 1024px) {
+    .page-hero::after {
+      background:
+        linear-gradient(180deg, rgba(4, 8, 13, 0.6), transparent 30%),
+        linear-gradient(90deg, rgba(7, 17, 26, 0.75), rgba(7, 17, 26, 0.4) 45%, transparent 65%),
+        linear-gradient(0deg, rgb(7, 17, 26), transparent 24%);
+    }
   }
   .content {
     @apply relative z-10;
   }
   h1 {
-    @apply mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl;
+    @apply max-w-3xl text-4xl/[1.1] font-extrabold text-white sm:text-6xl/[1.1] lg:text-7xl/[1.1];
+    text-wrap: balance;
   }
   .intro {
-    @apply mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg;
+    @apply mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg;
   }
 </style>

@@ -4,16 +4,15 @@ import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
-import Logo from "@components/Logo.astro";
-import Starfield from "@components/Starfield.astro";
-import Mountains from "@components/Mountains.astro";
-import GuideCard from "@components/GuideCard.astro";
+import MoonTonight from "@components/MoonTonight.astro";
 import GuideMap from "@components/GuideMap.astro";
 import { getInstagramPosts } from "@utils/instagram";
 import { CONTACT } from "@config";
 import settings from "../data/settings.json";
 import { withBaseHtml } from "@utils/withBase";
+import { PHOTOS } from "../photos";
 import home from "../data/home.json";
+import faq from "../data/faq.json";
 
 const posts = await getInstagramPosts();
 const guides = (await getCollection("guides")).sort(
@@ -21,13 +20,7 @@ const guides = (await getCollection("guides")).sort(
 );
 
 // All texts are edited in Pages CMS → "Home page" (src/data/home.json)
-const ICONS: Record<string, string> = {
-  star: "M12 2l2.4 6.9H22l-6 4.6 2.3 7.1L12 16.2 5.7 20.6 8 13.5 2 8.9h7.6z",
-  planet: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-10 9c4 3 16 3 20-2",
-  milkyway: "M3 18C8 14 10 6 21 5M5 20c5-2 9-8 16-9",
-  book: "M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zm16 0h-4a3 3 0 0 0-3 3",
-};
-const { hero, intro, experiences, reserve, steps, instagram, cta } = home;
+const { hero, intro, experiences, reserve, instagram, cta } = home;
 const guidesText = home.guides;
 ---
 
@@ -36,10 +29,14 @@ const guidesText = home.guides;
   <main id="main-content">
     <!-- Hero -->
     <section class="hero">
-      <Starfield />
+      <img
+        class="hero-photo"
+        src={PHOTOS.hero.src}
+        alt={PHOTOS.hero.alt}
+        style={`object-position: ${PHOTOS.hero.position}`}
+        fetchpriority="high"
+      />
       <div class="container-wide hero-content">
-        <Logo class="hero-logo" />
-        <p class="eyebrow">{hero.eyebrow}</p>
         <h1>{hero.title}</h1>
         <p class="hero-sub">{hero.subtitle}</p>
         <div class="hero-ctas">
@@ -48,72 +45,62 @@ const guidesText = home.guides;
             >{hero.secondaryButton}</a
           >
         </div>
+        <div class="hero-moon"><MoonTonight /></div>
       </div>
-      <Mountains />
-      <a href="#intro" class="scroll-hint" aria-label="Scroll down">
-        <span></span>
-      </a>
     </section>
 
-    <!-- Intro -->
+    <!-- What you'll see -->
     <section id="intro" class="section intro">
       <div class="container-wide intro-grid">
         <div>
-          <p class="eyebrow">{intro.eyebrow}</p>
           <h2 class="section-title">{intro.title}</h2>
+          <p class="lead">{intro.text}</p>
         </div>
-        <p class="lead">{intro.text}</p>
-      </div>
-
-      <ul class="container-wide experiences">
-        {
-          experiences.map(item => (
-            <li class="card-glass">
-              <svg viewBox="0 0 24 24" class="exp-icon" aria-hidden="true">
-                <path d={ICONS[item.icon] ?? ICONS.star} />
-              </svg>
+        <dl class="sights">
+          {
+            experiences.map(item => (
               <div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+                <dt>{item.title}</dt>
+                <dd>{item.text}</dd>
               </div>
-            </li>
-          ))
-        }
-      </ul>
+            ))
+          }
+        </dl>
+      </div>
     </section>
 
     <!-- Guides -->
     <section id="guides" class="section guides">
       <div class="container-wide section-head">
         <div>
-          <p class="eyebrow">{guidesText.eyebrow}</p>
           <h2 class="section-title">{guidesText.title}</h2>
           <p class="section-intro">
             {guidesText.intro.replace("{count}", String(guides.length))}
           </p>
         </div>
-        <div class="hidden items-center gap-3 sm:flex">
-          <button type="button" class="scroll-btn" data-scroll="-1" aria-label="Previous guides">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-          </button>
-          <button type="button" class="scroll-btn" data-scroll="1" aria-label="Next guides">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-          </button>
-          <a href={withBase("/guides/")} class="btn-ghost ml-2">{guidesText.button}</a>
-        </div>
+        <a href={withBase("/guides/")} class="btn-ghost hidden shrink-0 sm:inline-flex"
+          >{guidesText.button}</a
+        >
       </div>
 
-      <ul class="guide-scroller" id="guide-scroller" tabindex="0" aria-label="Guides">
+      <ul class="container-wide guide-grid" id="guide-grid">
         {
-          guides.map(guide => (
-            <li class="guide-slide">
-              <GuideCard guide={guide} moreLabel={guidesText.cardLink} />
+          guides.map(({ slug, data }) => (
+            <li>
+              <a href={withBase(`/guides/#${slug}`)} class="guide-tile">
+                <span class="guide-photo">
+                  {data.photo && <img src={withBase(data.photo)} alt="" loading="lazy" />}
+                </span>
+                <span class="guide-name">{data.name}</span>
+                <span class="guide-meta">{data.location}</span>
+                <span class="guide-meta">{data.languages.join(", ")}</span>
+              </a>
             </li>
           ))
         }
       </ul>
 
-      <div class="container-wide mt-6 sm:hidden">
+      <div class="container-wide mt-8 sm:hidden">
         <a href={withBase("/guides/")} class="btn-ghost w-full"
           >{guidesText.button}</a
         >
@@ -126,73 +113,68 @@ const guidesText = home.guides;
     </section>
 
     <!-- Reserve -->
-    <section id="reserve" class="section reserve">
-      <Starfield density={0.6} milkyWay={false} />
-      <div class="horizon-divider" aria-hidden="true"></div>
-      <div class="container-wide reserve-grid">
-        <div>
-          <p class="eyebrow">{reserve.eyebrow}</p>
-          <h2 class="section-title">{reserve.title}</h2>
-          <div
-            class="rich mt-6 leading-relaxed text-white/80"
-            set:html={withBaseHtml(reserve.body)}
-          />
-          <a href={withBase("/dark-skies-ireland/")} class="btn-primary mt-8">
-            {reserve.button}
-          </a>
-        </div>
+    <section id="reserve" class="reserve">
+      <img
+        src={PHOTOS.reserve.src}
+        alt={PHOTOS.reserve.alt}
+        style={`object-position: ${PHOTOS.reserve.position}`}
+        loading="lazy"
+      />
+      <div class="reserve-text">
+        <h2 class="section-title">{reserve.title}</h2>
+        <div
+          class="rich mt-6 leading-relaxed text-white/80"
+          set:html={withBaseHtml(reserve.body)}
+        />
         <dl class="facts">
           {
             reserve.facts.map(fact => (
-              <div class="card-glass">
+              <div>
                 <dt>{fact.label}</dt>
                 <dd>{fact.value}</dd>
               </div>
             ))
           }
         </dl>
+        <a href={withBase("/dark-skies-ireland/")} class="btn-primary mt-10">
+          {reserve.button}
+        </a>
       </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section steps-section">
-      <div class="horizon-divider" aria-hidden="true"></div>
-      <div class="container-wide">
-        <p class="eyebrow">{steps.eyebrow}</p>
-        <h2 class="section-title">{steps.title}</h2>
-        <ol class="steps">
-          {
-            steps.items.map((step, i) => (
-              <li>
-                <span class="step-num" aria-hidden="true">{i + 1}</span>
+    <!-- FAQ: edited in Pages CMS → "FAQ", hidden while empty -->
+    {
+      faq.items.length > 0 && (
+        <section id="faq" class="section">
+          <div class="container-wide faq">
+            <h2 class="section-title">{faq.title}</h2>
+            <dl class="ruled">
+              {faq.items.map(({ question, answer }) => (
                 <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
+                  <dt>{question}</dt>
+                  <dd>{answer}</dd>
                 </div>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </section>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )
+    }
 
     <!-- CTA -->
-    <section class="section">
-      <div class="container-wide">
-        <div class="cta card-glass">
-          <div>
-            <p class="eyebrow">{cta.eyebrow}</p>
-            <h2>{cta.title}</h2>
-            <p>{cta.text}</p>
-          </div>
-          <div class="cta-actions">
-            <a href={withBase("/membership/")} class="btn-primary"
-              >{cta.primaryButton}</a
-            >
-            <a href={`mailto:${CONTACT.email}`} class="btn-ghost"
-              >{cta.secondaryButton}</a
-            >
-          </div>
+    <section class="cta">
+      <div class="container-wide cta-inner">
+        <div>
+          <h2>{cta.title}</h2>
+          <p>{cta.text}</p>
+        </div>
+        <div class="cta-actions">
+          <a href={withBase("/membership/")} class="btn-primary"
+            >{cta.primaryButton}</a
+          >
+          <a href={`mailto:${CONTACT.email}`} class="btn-ghost"
+            >{cta.secondaryButton}</a
+          >
         </div>
       </div>
     </section>
@@ -200,10 +182,9 @@ const guidesText = home.guides;
     <!-- Instagram: hidden until a feed is connected in Pages CMS → "Site settings" -->
     {
       posts.length > 0 && (
-        <section class="section pt-0 sm:pt-0">
+        <section class="section">
           <div class="container-wide section-head">
             <div>
-              <p class="eyebrow">{instagram.eyebrow}</p>
               <h2 class="section-title">{instagram.title}</h2>
             </div>
             {settings.socials.instagram && (
@@ -269,102 +250,94 @@ const guidesText = home.guides;
 
   /* Hero */
   .hero {
-    @apply relative flex min-h-[100svh] items-center overflow-hidden pb-40 pt-24;
+    @apply relative flex min-h-[100svh] items-end overflow-hidden pb-10 pt-28 sm:pb-14;
+  }
+  .hero-photo {
+    @apply absolute inset-0 h-full w-full object-cover;
+  }
+  /* Keeps navigation and text readable without hiding the Milky Way */
+  .hero::after {
+    content: "";
+    @apply absolute inset-0;
+    background:
+      linear-gradient(180deg, rgba(4, 8, 13, 0.6), transparent 20%),
+      linear-gradient(0deg, #050d0f 1%, rgba(5, 13, 15, 0.7) 34%, rgba(5, 13, 15, 0.25) 75%, transparent);
+  }
+  @media (min-width: 1024px) {
+    .hero::after {
+      background:
+        linear-gradient(180deg, rgba(4, 8, 13, 0.6), transparent 20%),
+        linear-gradient(90deg, rgba(5, 13, 15, 0.7), rgba(5, 13, 15, 0.4) 38%, transparent 60%),
+        linear-gradient(0deg, #050d0f, transparent 16%);
+    }
   }
   .hero-content {
-    @apply relative z-10 flex flex-col items-center text-center;
-  }
-  .hero :global(.hero-logo) {
-    @apply mb-6 h-28 w-auto text-aurora drop-shadow-[0_0_25px_rgba(110,231,168,0.35)] sm:h-36;
+    @apply relative z-10;
   }
   .hero h1 {
-    @apply mt-4 max-w-4xl text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl;
+    @apply max-w-[14ch] text-[3.25rem]/[1.05] font-extrabold text-white sm:text-7xl/[1.05] lg:text-[6rem]/[1.05];
+    text-wrap: balance;
   }
   .hero-sub {
-    @apply mt-6 max-w-xl text-base text-white/80 sm:text-lg;
+    @apply mt-5 max-w-md text-base leading-relaxed text-white/90 sm:text-lg;
   }
   .hero-ctas {
-    @apply mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row;
+    @apply mt-8 flex flex-col gap-3 sm:flex-row;
   }
-  .scroll-hint {
-    @apply absolute bottom-6 left-1/2 z-10 flex h-10 w-6 -translate-x-1/2 justify-center rounded-full border-2 border-white/40;
-  }
-  .scroll-hint span {
-    @apply mt-2 block h-2 w-1 rounded-full bg-white/70;
-    animation: scroll-dot 1.8s ease-in-out infinite;
-  }
-  @keyframes scroll-dot {
-    0% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    80% {
-      transform: translateY(14px);
-      opacity: 0;
-    }
-    100% {
-      opacity: 0;
-    }
+  .hero-moon {
+    @apply mt-10 min-h-[2rem] sm:mt-14;
   }
 
-  /* Intro */
+  /* What you'll see */
   .intro {
     @apply bg-[#050d0f];
   }
   .intro-grid {
-    @apply grid gap-8 lg:grid-cols-2 lg:items-end;
+    @apply grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20;
   }
   .lead {
-    @apply text-[1.0625rem] leading-relaxed text-white/80 sm:text-lg;
+    @apply mt-6 max-w-prose text-[1.0625rem] leading-relaxed text-white/80 sm:text-lg;
   }
-  .experiences {
-    @apply mt-10 grid gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4;
+  .sights div {
+    @apply grid gap-1 border-t border-white/15 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6 sm:py-6;
   }
-  .experiences li {
-    @apply flex gap-4 p-5 sm:block sm:p-6;
+  .sights div:last-child {
+    @apply border-b;
   }
-  .exp-icon {
-    @apply h-10 w-10 shrink-0 rounded-2xl bg-forest/50 fill-none stroke-aurora p-2;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .sights dt {
+    @apply font-display text-xl font-bold leading-tight text-white;
   }
-  .experiences h3 {
-    @apply text-lg sm:mt-5 font-bold text-white;
-  }
-  .experiences p {
-    @apply mt-2 text-sm leading-relaxed text-white/70;
+  .sights dd {
+    @apply leading-relaxed text-white/75;
   }
 
   /* Guides */
   .guides {
     background: linear-gradient(180deg, #050d0f, #07111a);
   }
-  .guide-scroller {
-    @apply flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:px-6;
-    scrollbar-width: none;
-    scroll-padding-inline: 1rem;
+  .guide-grid {
+    @apply grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6;
   }
-  .guide-scroller::-webkit-scrollbar {
-    display: none;
+  .guide-tile {
+    @apply block text-center;
   }
-  @media (min-width: 1200px) {
-    .guide-scroller {
-      padding-inline: calc((100vw - 72rem) / 2 + 1.5rem);
-      scroll-padding-inline: calc((100vw - 72rem) / 2 + 1.5rem);
-    }
+  .guide-photo {
+    @apply mx-auto mb-4 block aspect-square w-full max-w-[12.5rem] overflow-hidden rounded-full bg-night-800;
   }
-  .guide-slide {
-    @apply w-[78%] max-w-[300px] shrink-0 snap-start sm:w-[300px];
+  .guide-photo img {
+    @apply h-full w-full object-cover transition duration-300;
   }
-  .scroll-btn {
-    @apply flex h-12 w-12 items-center justify-center rounded-full border border-white/40 text-white transition hover:border-aurora hover:text-aurora disabled:opacity-30;
+  .guide-tile:hover img {
+    @apply scale-[1.03];
   }
-  .scroll-btn svg {
-    @apply h-5 w-5 fill-none stroke-current;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .guide-name {
+    @apply block font-display text-lg font-bold leading-tight text-white transition sm:text-xl;
+  }
+  .guide-tile:hover .guide-name {
+    @apply text-aurora;
+  }
+  .guide-meta {
+    @apply mt-0.5 block text-sm text-white/75;
   }
   .map-title {
     @apply mb-5 text-2xl font-bold text-white;
@@ -372,60 +345,56 @@ const guidesText = home.guides;
 
   /* Reserve */
   .reserve {
-    @apply overflow-hidden;
+    @apply grid bg-[#050d0f] lg:grid-cols-2;
   }
-  .reserve-grid {
-    @apply relative z-10 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center;
+  .reserve img {
+    @apply h-[70svh] w-full object-cover lg:h-full lg:min-h-[46rem];
+  }
+  .reserve-text {
+    @apply w-full px-4 py-16 sm:px-6 sm:py-24 lg:max-w-[36rem] lg:self-center lg:pl-16;
+  }
+  .reserve .section-title {
+    @apply lg:text-[2.75rem]/[1.1];
   }
   .facts {
-    @apply grid grid-cols-2 gap-3 sm:gap-4;
+    @apply mt-8;
   }
   .facts div {
-    @apply flex flex-col-reverse p-5 sm:p-6;
+    @apply flex items-baseline justify-between gap-6 border-t border-white/15 py-3;
   }
   .facts dt {
-    @apply mt-1 text-xs leading-snug text-white/60 sm:text-sm;
+    @apply text-white/75;
   }
   .facts dd {
-    @apply font-display text-2xl font-extrabold text-star sm:text-4xl;
+    @apply shrink-0 font-display text-lg font-semibold text-star;
   }
 
-  /* Steps */
-  .steps-section {
-    @apply bg-[#050d0f];
+  /* FAQ */
+  .faq {
+    @apply grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20;
   }
-  .steps {
-    @apply relative mt-12 grid gap-8 sm:grid-cols-3 sm:gap-6;
+  .faq dt {
+    @apply font-display text-xl font-bold leading-tight text-white;
   }
-  /* Dotted "constellation" line linking the steps */
-  .steps::before {
-    content: "";
-    @apply absolute bottom-6 left-6 top-6 w-px sm:bottom-auto sm:left-6 sm:right-6 sm:top-6 sm:h-px sm:w-auto;
-    background-image: linear-gradient(
-      var(--dir, 180deg),
-      rgba(244, 199, 107, 0.6) 40%,
-      transparent 0
-    );
-    background-size: 1px 10px;
+  .faq dd {
+    @apply mt-2 max-w-prose leading-relaxed text-white/75;
   }
-  @media (min-width: 640px) {
-    .steps::before {
-      --dir: 90deg;
-      background-size: 10px 1px;
-    }
+
+  /* CTA */
+  .cta {
+    @apply bg-[#0b2a20] py-14 sm:py-20;
   }
-  .steps li {
-    @apply relative flex gap-5 sm:block;
+  .cta-inner {
+    @apply flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between;
   }
-  .step-num {
-    @apply relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-star bg-night-950 font-display text-lg font-bold text-star;
-    box-shadow: 0 0 24px rgba(244, 199, 107, 0.35);
+  .cta h2 {
+    @apply text-3xl/[1.1] font-extrabold text-white sm:text-4xl/[1.1];
   }
-  .steps h3 {
-    @apply text-xl font-bold text-white sm:mt-5 sm:text-2xl;
+  .cta p {
+    @apply mt-3 max-w-lg text-white/80;
   }
-  .steps p {
-    @apply mt-2 text-white/75;
+  .cta-actions {
+    @apply flex flex-col gap-3 sm:flex-row;
   }
 
   /* Instagram */
@@ -447,61 +416,12 @@ const guidesText = home.guides;
   .insta-post p {
     @apply mt-2 line-clamp-3 text-sm leading-relaxed text-white/80;
   }
-
-  /* CTA */
-  .cta {
-    @apply relative flex flex-col gap-8 overflow-hidden p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between;
-    background: radial-gradient(
-        ellipse at 100% 0%,
-        rgba(110, 231, 168, 0.18),
-        transparent 60%
-      ),
-      radial-gradient(
-        ellipse at 0% 100%,
-        rgba(244, 199, 107, 0.12),
-        transparent 60%
-      ),
-      rgba(255, 255, 255, 0.04);
-  }
-  .cta h2 {
-    @apply mt-3 text-3xl font-bold text-white sm:text-4xl;
-  }
-  .cta p:not(.eyebrow) {
-    @apply mt-3 max-w-lg text-white/75;
-  }
-  .cta-actions {
-    @apply flex flex-col gap-3 sm:flex-row;
-  }
 </style>
 
 <script>
-  const scroller = document.getElementById("guide-scroller");
-  const buttons = document.querySelectorAll<HTMLButtonElement>(".scroll-btn");
+  import { shuffleChildren } from "@utils/shuffle";
 
-  // New random order on every visit, so each guide gets a turn at the front
-  if (scroller) {
-    const slides = [...scroller.children];
-    for (let i = slides.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [slides[i], slides[j]] = [slides[j], slides[i]];
-    }
-    scroller.append(...slides);
-    scroller.scrollLeft = 0;
-  }
-
-  const update = () => {
-    if (!scroller) return;
-    const max = scroller.scrollWidth - scroller.clientWidth - 4;
-    buttons.forEach(btn => {
-      btn.disabled = btn.dataset.scroll === "-1" ? scroller.scrollLeft <= 4 : scroller.scrollLeft >= max;
-    });
-  };
-  buttons.forEach(btn =>
-    btn.addEventListener("click", () => {
-      const dir = Number(btn.dataset.scroll);
-      scroller?.scrollBy({ left: dir * scroller.clientWidth * 0.8, behavior: "smooth" });
-    })
-  );
-  scroller?.addEventListener("scroll", update, { passive: true });
-  update();
+  // New random order on every visit
+  const grid = document.getElementById("guide-grid");
+  if (grid) shuffleChildren(grid);
 </script>

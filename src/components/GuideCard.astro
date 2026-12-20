@@ -8,11 +8,9 @@ export interface Props {
   showBio?: boolean;
   /** Small avatar next to the name on phones instead of a full-width photo */
   compact?: boolean;
-  /** Text of the link to the full profile on the Guides page; no link when empty */
-  moreLabel?: string;
 }
 
-const { guide, showBio = false, compact = false, moreLabel } = Astro.props;
+const { guide, showBio = false, compact = false } = Astro.props;
 const { name, location, languages, contact, photo } = guide.data;
 const { Content } = showBio ? await guide.render() : { Content: null };
 const contactLinks = guideContactLinks(contact, name);
@@ -85,17 +83,6 @@ const ICONS = {
         </ul>
       )
     }
-    {
-      moreLabel && (
-        <a
-          href={withBase(`/guides/#${guide.slug}`)}
-          class="more"
-          aria-label={`${moreLabel}: ${name}`}
-        >
-          {moreLabel} <span aria-hidden="true">→</span>
-        </a>
-      )
-    }
   </div>
 </article>
 
@@ -107,11 +94,8 @@ const ICONS = {
   .guide-card:target {
     @apply border-star/70;
   }
-  .more {
-    @apply mt-3 inline-flex min-h-[44px] w-fit items-center gap-1.5 font-display font-semibold text-star transition hover:text-aurora;
-  }
   .photo {
-    @apply relative aspect-[4/3] overflow-hidden;
+    @apply relative ml-5 mt-5 aspect-square w-40 overflow-hidden rounded-full;
     background: radial-gradient(circle at 50% 30%, #1d3b45, #0c1c26 70%);
   }
   .photo img {
@@ -124,7 +108,7 @@ const ICONS = {
     @apply px-5 pt-5;
   }
   h3 {
-    @apply text-xl font-bold text-white;
+    @apply text-xl font-bold leading-tight text-white;
   }
   .location {
     @apply mt-1 flex items-center gap-1.5 text-sm text-white/80;
@@ -165,7 +149,7 @@ const ICONS = {
       @apply grid-cols-[6rem_1fr] grid-rows-[auto_1fr] items-center;
     }
     .compact .photo {
-      @apply ml-4 mt-4 aspect-square w-20 rounded-2xl;
+      @apply ml-4 mt-4 w-20;
     }
     .compact .head {
       @apply px-4 pt-4;
