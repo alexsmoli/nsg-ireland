@@ -3,7 +3,7 @@ layout: ../layouts/AboutLayout.astro
 title: Sharing the night sky of Ireland
 intro: >-
   Night Sky Guides Ireland is a network of trained local guides who love the
-  dark skies of Kerry — and love sharing them even more.
+  dark skies of Ireland — and love sharing them even more.
 description: >-
   About Night Sky Guides Ireland — a network of trained local guides in the
   Kerry International Dark Sky Reserve.
@@ -12,7 +12,7 @@ guidesButton: Meet all {count} guides
 ---
 ## Our story
 
-Kerry is home to one of the darkest skies on Earth. Yet many visitors — and plenty of locals — have never really seen it. **Night Sky Guides Ireland** was founded to change that.
+Ireland is home to some of the darkest skies on Earth. Yet many visitors — and plenty of locals — have never really seen it. **Night Sky Guides Ireland** was founded to change that. 
 
 Our guides have completed a dedicated Night Sky Guide training covering astronomy, the history and folklore of the sky, dark sky protection and how to lead safe, memorable night-time experiences.
 
