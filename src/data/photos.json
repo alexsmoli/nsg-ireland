@@ -1,15 +1,12 @@
 {
   "hero": {
-    "image": "/assets/photos/lough-tay.webp",
-    "alt": "The Milky Way above Lough Tay and its green hills, Co. Wicklow",
+    "image": "/IMG_2355-2.jpg",
+    "alt": "Stars over Rossbeigh Beach, Kerry",
     "focusX": 64,
     "focusY": 70,
     "credit": {
-      "title": "Lough Tay",
-      "author": "AstroAnthony",
-      "page": "https://commons.wikimedia.org/wiki/File:Milky_way_Lough_Tay.jpg",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      "title": "Rossbeigh Beach",
+      "author": "P_Wicke_Photography"
     }
   },
   "reserve": {
