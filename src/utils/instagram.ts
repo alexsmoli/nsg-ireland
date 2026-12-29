@@ -1,4 +1,4 @@
-import settings from "../data/settings.json";
+import { settings } from "../cms";
 
 export type InstagramPost = {
   id: string;
@@ -20,7 +20,7 @@ type FeedPost = {
 };
 
 const load = async (): Promise<InstagramPost[]> => {
-  const url = settings.socials.instagramFeed?.trim();
+  const url = settings.socials.instagramFeed.trim();
   if (!url) return [];
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(15000) });

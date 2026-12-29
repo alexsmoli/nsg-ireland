@@ -7,14 +7,14 @@ import PageHero from "@components/PageHero.astro";
 import { SITE } from "@config";
 import { withBaseHtml } from "@utils/withBase";
 import { slugifyStr } from "@utils/slugify";
-import page from "../data/reserve.json";
+import { reserve as page } from "../cms";
 
 // All texts are edited in Pages CMS → "Dark Skies Ireland page" (src/data/reserve.json)
 ---
 
 <Layout
   title={`Dark Skies Ireland: Kerry & Mayo | ${SITE.title}`}
-  description={page.seoDescription}
+  description={page.seoDescription || undefined}
 >
   <Header activeNav="reserve" transparent />
   <main id="main-content">

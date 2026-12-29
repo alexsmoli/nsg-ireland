@@ -8,11 +8,9 @@ import MoonTonight from "@components/MoonTonight.astro";
 import GuideMap from "@components/GuideMap.astro";
 import { getInstagramPosts } from "@utils/instagram";
 import { CONTACT } from "@config";
-import settings from "../data/settings.json";
 import { withBaseHtml } from "@utils/withBase";
 import { PHOTOS } from "../photos";
-import home from "../data/home.json";
-import faq from "../data/faq.json";
+import { faq, home, settings } from "../cms";
 
 const posts = await getInstagramPosts();
 const guides = (await getCollection("guides")).sort(

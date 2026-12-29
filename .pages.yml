@@ -376,8 +376,8 @@ content:
           - { name: instagram, label: Instagram, type: string, description: "Username (e.g. @kerrystargazer) or full profile link" }
           - { name: website, label: Website, type: string, description: "e.g. www.example.com" }
       - { name: photo, label: Photo, type: image, options: { input: public/assets/guides, output: /assets/guides } }
-      - { name: lat, label: Latitude (map pin), type: number }
-      - { name: lng, label: Longitude (map pin), type: number }
+      - { name: lat, label: Latitude (map pin), type: number, required: true }
+      - { name: lng, label: Longitude (map pin), type: number, required: true }
       - { name: order, label: Sort order, type: number }
       - { name: placeholder, label: Placeholder, type: boolean }
       - { name: body, label: Short bio, type: rich-text }

@@ -7,7 +7,7 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import PageHero from "@components/PageHero.astro";
 import { SITE } from "@config";
-import page from "../data/media.json";
+import { media as page } from "../cms";
 
 // Texts and downloads are edited in Pages CMS → "Media page" (src/data/media.json)
 type Download = {
@@ -41,7 +41,7 @@ const downloads = (page.items as Download[])
   });
 ---
 
-<Layout title={`Media & Downloads | ${SITE.title}`} description={page.seoDescription}>
+<Layout title={`Media & Downloads | ${SITE.title}`} description={page.seoDescription || undefined}>
   <Header activeNav="media" transparent />
   <main id="main-content">
     <PageHero

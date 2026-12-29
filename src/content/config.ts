@@ -37,7 +37,7 @@ const guides = defineCollection({
         website: z.string().nullish(),
       })
       .default({}),
-    photo: z.string().optional(),
+    photo: z.string().nullish(),
     lat: z.number(),
     lng: z.number(),
     order: z.number().default(100),

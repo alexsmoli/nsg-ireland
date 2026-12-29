@@ -7,7 +7,7 @@ import PageHero from "@components/PageHero.astro";
 import GuideCard from "@components/GuideCard.astro";
 import GuideMap from "@components/GuideMap.astro";
 import { SITE } from "@config";
-import page from "../data/guides-page.json";
+import { guidesPage as page } from "../cms";
 
 const guides = (await getCollection("guides")).sort(
   (a, b) => a.data.order - b.data.order
@@ -15,7 +15,7 @@ const guides = (await getCollection("guides")).sort(
 const languages = [...new Set(guides.flatMap(g => g.data.languages))].sort();
 ---
 
-<Layout title={`Our Guides | ${SITE.title}`} description={page.seoDescription}>
+<Layout title={`Our Guides | ${SITE.title}`} description={page.seoDescription || undefined}>
   <Header activeNav="guides" transparent />
   <main id="main-content">
     <PageHero

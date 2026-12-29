@@ -1,5 +1,5 @@
 import type { Site, SocialObjects } from "./types";
-import settings from "./data/settings.json";
+import { settings } from "./cms";
 
 export const SITE: Site = {
   website: "https://alexsmoli.github.io/nsg-ireland/", // switch to the custom domain (and remove `base` in astro.config.ts) once DNS is set up
