@@ -3,7 +3,7 @@
   "items": [
     {
       "question": "How do I arrange a walk?",
-      "answer": "Email a local guide with your dates, group size and where you’re staying. Agree on a price, meeting point and duration before you set out."
+      "answer": "Pick a guide and get in touch with them through their profile. Mention your dates, group size and where you’re staying. Then agree on a price, the meeting point and duration before you set out."
     },
     {
       "question": "What if it’s cloudy?",
@@ -11,11 +11,11 @@
     },
     {
       "question": "Do I need a telescope?",
-      "answer": "No. You can learn to recognise constellations with the naked eye. If you’d like to use a telescope, ask your guide what equipment they bring."
+      "answer": "No, a telescope is not necessary. You will learn to recognise constellations with the naked eye."
     },
     {
       "question": "What should I wear?",
-      "answer": "Bring warm layers, a windproof jacket and sturdy shoes. You’ll spend time standing still, even on a short walk."
+      "answer": "Bring warm layers, a windproof jacket, hat and sturdy shoes. You’ll spend time standing still and Irish nights can be cold. "
     }
   ]
 }
