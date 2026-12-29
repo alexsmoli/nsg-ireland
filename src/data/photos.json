@@ -10,16 +10,13 @@
     }
   },
   "reserve": {
-    "image": "/assets/photos/ross-castle.webp",
-    "alt": "Ross Castle in Killarney, Co. Kerry, lit up under a starry sky",
+    "image": "/E9216910-F156-48FA-9BC1-C5BABF7E14CA.JPG",
+    "alt": "Tree and stars",
     "focusX": 30,
     "focusY": 60,
     "credit": {
-      "title": "Ross Castle",
-      "author": "Christopher Fitzgerald",
-      "page": "https://commons.wikimedia.org/wiki/File:CF_Ross_Castle_at_Night.jpg",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      "title": "Tree and Stars",
+      "author": "Patricia Wicke"
     }
   }
 }
