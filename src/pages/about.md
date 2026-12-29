@@ -21,7 +21,7 @@ Our guides have completed a dedicated Night Sky Guide training covering astronom
 
 - **Guided stargazing** for individuals, families and groups
 - **Stories of the sky** — from ancient Irish myths to modern astronomy
-- **Telescope sessions** with planets, the Moon and deep-sky objects
+- **Telescope sessions** with planets, the Moon and other visible stars
 - **Dark sky awareness** — helping protect the night for future generations
 
 ## Our promise
