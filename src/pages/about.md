@@ -5,8 +5,9 @@ intro: >-
   Night Sky Guides Ireland is a network of trained local guides who love the
   dark skies of Ireland — and love sharing them even more.
 description: >-
-  About Night Sky Guides Ireland — a network of trained local guides in the
-  Kerry International Dark Sky Reserve.
+  About Night Sky Guides Ireland — we are a network and community of trained
+  local guides. Wherever you are in Ireland, our aim is to find the right guide
+  for you.
 guidesTitle: The guides behind the stars
 guidesButton: Meet all {count} guides
 ---
