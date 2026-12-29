@@ -1,14 +1,13 @@
 {
-  "seoDescription": "",
   "hero": {
     "title": "Join the Night Sky Guides",
-    "intro": "For trained guides who want to share the night sky of Kerry with visitors from all over the world."
+    "intro": "For trained guides or individuals with equal qualifications who want to share the night sky of Ireland with visitors from all over the world."
   },
   "benefitsTitle": "What membership offers",
   "benefits": [
-    "Your own profile on the Night Sky Guides Ireland website",
-    "A pin on our guide map so visitors can find you",
-    "Exchange and further training with other guides",
+    "Your profile and contact details on the Night Sky Guides Ireland website",
+    "A pin on our guide map so visitors can find you easily",
+    "Exchange with other guides",
     "News, sky events and resources for your tours"
   ],
   "box": {
