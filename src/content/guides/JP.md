@@ -1,6 +1,6 @@
 ---
 name: Jean-Philippe Pierre
-location: Listowel, Co. Kerry
+location: Castleisland, Co. Kerry
 languages:
   - English
   - French
@@ -8,8 +8,8 @@ contact:
   email: jphpierre@hotmail.com
   phone: "0861992760"
 photo: /1516235147675 v2.jpg
-lat: 52.44723
-lng: -9.484681
+lat: 52.23333
+lng: -9.46667
 order: 1
 placeholder: true
 ---
