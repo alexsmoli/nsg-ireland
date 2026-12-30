@@ -13,7 +13,7 @@ guidesButton: Meet all {count} guides
 ---
 ## Our story
 
-Ireland is home to some of the darkest skies on Earth. Yet many visitors — and plenty of locals — have never really seen it. **Night Sky Guides Ireland** was founded to change that. 
+Ireland is home to some of the darkest skies on Earth. Yet many visitors — and plenty of locals — have never really seen them. **Night Sky Guides Ireland** was founded to change that. 
 
 Our guides have completed a dedicated Night Sky Guide training covering astronomy, the history and folklore of the sky, dark sky protection and how to lead safe, memorable night-time experiences.
 
@@ -21,7 +21,7 @@ Our guides have completed a dedicated Night Sky Guide training covering astronom
 
 - **Guided stargazing** for individuals, families and groups
 - **Stories of the sky** — from ancient Irish myths to modern astronomy
-- **Telescope sessions** with planets, the Moon and other visible stars
+- **Telescope sessions** with planets, the Moon and bright stars
 - **Dark sky awareness** — helping protect the night for future generations
 
 ## Our promise
