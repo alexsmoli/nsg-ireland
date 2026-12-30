@@ -34,6 +34,17 @@ const dipper: [number, number][] = [
   [260, 140],
 ];
 
+// One star at a time lights up, every 6 to 8 seconds, in a scattered order.
+// The gaps add up to CYCLE, so the sequence repeats without a jump.
+const GAPS = [7, 6, 8, 7, 8, 6, 7, 6, 8, 7, 6, 8, 7];
+const ORDER = [0, 9, 6, 3, 11, 1, 7, 5, 12, 2, 8, 4, 10];
+const CYCLE = GAPS.reduce((sum, gap) => sum + gap, 0);
+const twinkle = (star: number) => {
+  const turn = ORDER.indexOf(star);
+  const delay = GAPS.slice(0, turn).reduce((sum, gap) => sum + gap, 2);
+  return `animation-delay:${delay}s;animation-duration:${CYCLE}s`;
+};
+
 const dipperPath =
   dipper.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join("") +
   `L${dipper[2][0]} ${dipper[2][1]}`;
@@ -56,14 +67,28 @@ const dipperPath =
   </defs>
   <circle cx="72" cy="74" r="42" mask={`url(#${maskId})`} fill="currentColor"
   ></circle>
-  {sparkles.map(([x, y, r]) => <path d={sparkle(x, y, r)} fill="currentColor" />)}
+  {
+    sparkles.map(([x, y, r], i) => (
+      <path class="star" style={twinkle(i)} d={sparkle(x, y, r)} />
+    ))
+  }
   <path
     d={dipperPath}
     fill="none"
     stroke="currentColor"
     stroke-width="3.5"
     stroke-linejoin="round"></path>
-  {dipper.map(([x, y]) => <circle cx={x} cy={y} r="6.5" fill="currentColor" />)}
+  {
+    dipper.map(([x, y], i) => (
+      <circle
+        class="star"
+        style={twinkle(sparkles.length + i)}
+        cx={x}
+        cy={y}
+        r="6.5"
+      />
+    ))
+  }
   {
     !mark && (
       <>
@@ -98,5 +123,32 @@ const dipperPath =
 <style>
   .logo-svg {
     fill: currentColor;
+    overflow: visible; /* room for the glow of the outer stars */
+  }
+  .star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle linear infinite;
+  }
+  /* About 2 of the 91 seconds; the star rests for the remainder */
+  @keyframes twinkle {
+    0%,
+    2.2%,
+    100% {
+      fill: currentColor;
+      transform: scale(1);
+      filter: none;
+    }
+    0.9%,
+    1.2% {
+      fill: #fff;
+      transform: scale(1.7);
+      filter: drop-shadow(0 0 7px #fff);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .star {
+      animation: none;
+    }
   }
 </style>

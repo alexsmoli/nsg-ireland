@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { withBase } from "@utils/withBase";
 import { photos } from "./cms";
 
@@ -19,3 +20,9 @@ export const PHOTOS = {
 export const PHOTO_CREDITS = [photos.hero, photos.reserve]
   .map(photo => photo.credit)
   .filter(credit => credit.author);
+
+/**
+ * Preview image for shared links (src/pages/og.jpg.ts). The version changes with the
+ * hero photo, because WhatsApp, Facebook etc. remember images by their address.
+ */
+export const OG_IMAGE = `og.jpg?v=${createHash("sha1").update(JSON.stringify(photos.hero)).digest("hex").slice(0, 8)}`;

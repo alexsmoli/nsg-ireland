@@ -6,7 +6,6 @@ export const SITE: Site = {
   author: "Night Sky Guides Ireland",
   desc: "Look up and explore the wonders of the universe with your personal Night Sky Guide in the Kerry International Dark Sky Reserve.",
   title: "Night Sky Guides Ireland",
-  ogImage: "assets/nsg-logo-original.jpg",
   lightAndDarkMode: false,
   postPerPage: 6,
   scheduledPostMargin: 15 * 60 * 1000, // 15 minutes

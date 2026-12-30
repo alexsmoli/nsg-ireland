@@ -30,10 +30,6 @@ const {
 const { Content } = await post.render();
 
 const ogImageUrl = typeof ogImage === "string" ? ogImage : ogImage?.src;
-const ogUrl = new URL(
-  (ogImageUrl ?? `posts/${slugifyStr(title)}.png`).replace(/^\//, ""),
-  new URL(import.meta.env.BASE_URL.replace(/\/?$/, "/"), Astro.site)
-).href;
 
 const layoutProps = {
   title: `${title} | ${SITE.title}`,
@@ -42,7 +38,7 @@ const layoutProps = {
   pubDatetime,
   modDatetime,
   canonicalURL,
-  ogImage: ogUrl,
+  ogImage: ogImageUrl,
   scrollSmooth: true,
 };
 ---
