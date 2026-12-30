@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Discover the wonders of the night sky with a local guide in the Kerry International Dark Sky Reserve.</strong><br />
-  <a href="https://alexsmoli.github.io/nsg-ireland/">alexsmoli.github.io/nsg-ireland</a>
+  <a href="https://nightskyguidesireland.ie/">nightskyguidesireland.ie</a>
 </p>
 
 <p align="center">
@@ -112,7 +112,7 @@ npm install
 npm run dev
 ```
 
-The site then runs at <http://localhost:4321/nsg-ireland/>.
+The site then runs at <http://localhost:4321/>.
 
 | Command           | Does                                         |
 | ----------------- | -------------------------------------------- |
@@ -144,12 +144,9 @@ public/assets/      Logo and uploaded images (guide photos in public/assets/guid
 Every push to `main` is built and published to **GitHub Pages** by
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 
-The site currently lives under the `/nsg-ireland/` path. Internal links therefore go through the
-`withBase()` helper in `src/utils/withBase.ts`. To move to a custom domain:
-
-1. Set up the domain under **Settings → Pages** in GitHub.
-2. Change `website` in `src/config.ts` to the new domain.
-3. Remove `base: "/nsg-ireland"` from `astro.config.ts`.
+The site is served at [nightskyguidesireland.ie](https://nightskyguidesireland.ie/). The domain is set
+under **Settings → Pages** in GitHub; its DNS records are managed at Hosting Ireland. If the address ever
+changes, update `website` in `src/config.ts` as well.
 
 ### Tech stack
 
