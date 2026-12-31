@@ -8,7 +8,7 @@ contact:
   phone: "0872848268"
   instagram: https://www.instagram.com/morrisontours?utm_source=qr&fqnt=c3RjemRkY3cwejZo
   website: https://www.facebook.com/share/p/1EkW3omtYh/
-lat: 52.1064
+lat: 52.106197
 lng: -9.7843
 order: 11
 placeholder: true
