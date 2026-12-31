@@ -45,6 +45,10 @@ const guidesText = home.guides;
         </div>
         <div class="hero-moon"><MoonTonight /></div>
       </div>
+      <a href="#intro" class="scroll-cue" aria-label="Scroll down">
+        <span class="shooting-star" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M4 2l8 7 8-7"></path></svg>
+      </a>
     </section>
 
     <!-- What you'll see -->
@@ -248,7 +252,7 @@ const guidesText = home.guides;
 
   /* Hero */
   .hero {
-    @apply relative flex min-h-[100svh] items-end overflow-hidden pb-10 pt-28 sm:pb-14;
+    @apply relative flex min-h-[100svh] items-end overflow-hidden pb-10 pt-28 sm:pb-32;
   }
   .hero-photo {
     @apply absolute inset-0 h-full w-full object-cover;
@@ -261,14 +265,6 @@ const guidesText = home.guides;
       linear-gradient(180deg, rgba(4, 8, 13, 0.55), transparent 16%),
       linear-gradient(0deg, #050d0f 1%, rgba(5, 13, 15, 0.6) 28%, transparent 58%);
   }
-  @media (min-width: 1024px) {
-    .hero::after {
-      background:
-        linear-gradient(180deg, rgba(4, 8, 13, 0.6), transparent 20%),
-        radial-gradient(70% 75% at 12% 100%, rgba(5, 13, 15, 0.8), rgba(5, 13, 15, 0.45) 55%, transparent),
-        linear-gradient(0deg, #050d0f, transparent 14%);
-    }
-  }
   .hero-content {
     @apply relative z-10;
   }
@@ -277,23 +273,82 @@ const guidesText = home.guides;
     text-wrap: balance;
   }
   .hero-sub {
-    @apply mt-5 max-w-md text-base leading-relaxed text-white/90 sm:mt-4 sm:max-w-3xl;
+    @apply mt-5 max-w-md text-lg leading-relaxed text-white/90 sm:max-w-3xl;
   }
   .hero-ctas {
-    @apply mt-8 flex flex-col gap-3 sm:mt-6 sm:flex-row;
+    @apply mt-8 flex flex-col gap-3 sm:flex-row;
   }
   .hero-moon {
     @apply mt-10 min-h-[2rem] sm:mt-6;
   }
 
-  /* Moon note beside the buttons, so the text covers less of the photo */
-  @media (min-width: 1024px) {
-    .hero-content {
-      @apply grid grid-cols-[auto_1fr] items-center gap-x-10;
+  /* A shooting star falls towards the next section. Phones don't need it: the text runs on there */
+  .scroll-cue {
+    @apply absolute bottom-4 left-1/2 z-10 hidden h-24 w-14 -translate-x-1/2 rounded-full sm:block;
+  }
+  .scroll-cue svg {
+    @apply absolute bottom-1 left-1/2 w-5 -translate-x-1/2 fill-none stroke-white/70;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .scroll-cue:hover svg {
+    @apply stroke-star;
+  }
+  .shooting-star {
+    @apply absolute left-1/2 top-0 h-12 w-0.5 rounded-full;
+    margin-left: -1px;
+    background: linear-gradient(0deg, #fff, rgba(244, 199, 107, 0.7) 25%, transparent);
+    animation: fall 3.2s cubic-bezier(0.4, 0, 0.7, 1) infinite;
+  }
+  .shooting-star::after {
+    content: "";
+    @apply absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-white;
+    box-shadow: 0 0 10px 2px rgba(244, 199, 107, 0.9);
+  }
+  /* Falls for about a second, then the sky rests */
+  @keyframes fall {
+    0% {
+      opacity: 0;
+      transform: translateY(-1.5rem) scaleY(0.3);
     }
-    .hero h1,
+    12% {
+      opacity: 1;
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(1.25rem) scaleY(1);
+    }
+    42%,
+    100% {
+      opacity: 0;
+      transform: translateY(1.75rem) scaleY(0.6);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shooting-star {
+      animation: none;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  /* Desktop: everything centred in the sky, the horizon stays free below */
+  @media (min-width: 1024px) {
+    .hero {
+      @apply items-center;
+    }
+    .hero::after {
+      background:
+        linear-gradient(180deg, rgba(4, 8, 13, 0.6), transparent 20%),
+        radial-gradient(55% 45% at 50% 48%, rgba(5, 13, 15, 0.5), transparent),
+        linear-gradient(0deg, #050d0f, transparent 14%);
+    }
+    .hero-content {
+      @apply flex flex-col items-center text-center;
+    }
     .hero-sub {
-      @apply col-span-2;
+      @apply max-w-3xl text-xl leading-relaxed;
+      text-wrap: balance;
     }
   }
 
