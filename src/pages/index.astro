@@ -258,32 +258,75 @@ const guidesText = home.guides;
     content: "";
     @apply absolute inset-0;
     background:
-      linear-gradient(180deg, rgba(4, 8, 13, 0.6), transparent 20%),
-      linear-gradient(0deg, #050d0f 1%, rgba(5, 13, 15, 0.7) 34%, rgba(5, 13, 15, 0.25) 75%, transparent);
+      linear-gradient(180deg, rgba(4, 8, 13, 0.55), transparent 16%),
+      linear-gradient(0deg, #050d0f 1%, rgba(5, 13, 15, 0.6) 28%, transparent 58%);
   }
   @media (min-width: 1024px) {
     .hero::after {
       background:
         linear-gradient(180deg, rgba(4, 8, 13, 0.6), transparent 20%),
-        linear-gradient(90deg, rgba(5, 13, 15, 0.7), rgba(5, 13, 15, 0.4) 38%, transparent 60%),
-        linear-gradient(0deg, #050d0f, transparent 16%);
+        radial-gradient(70% 75% at 12% 100%, rgba(5, 13, 15, 0.8), rgba(5, 13, 15, 0.45) 55%, transparent),
+        linear-gradient(0deg, #050d0f, transparent 14%);
     }
   }
   .hero-content {
     @apply relative z-10;
   }
   .hero h1 {
-    @apply max-w-[14ch] text-[3.25rem]/[1.05] font-extrabold text-white sm:text-7xl/[1.05] lg:text-[6rem]/[1.05];
+    @apply max-w-[14ch] sm:max-w-none text-[3.25rem]/[1.05] font-extrabold text-white sm:text-6xl/[1.05] lg:text-[5rem]/[1.05];
     text-wrap: balance;
   }
   .hero-sub {
-    @apply mt-5 max-w-md text-base leading-relaxed text-white/90 sm:text-lg;
+    @apply mt-5 max-w-md text-base leading-relaxed text-white/90 sm:mt-4 sm:max-w-3xl;
   }
   .hero-ctas {
-    @apply mt-8 flex flex-col gap-3 sm:flex-row;
+    @apply mt-8 flex flex-col gap-3 sm:mt-6 sm:flex-row;
   }
   .hero-moon {
-    @apply mt-10 min-h-[2rem] sm:mt-14;
+    @apply mt-10 min-h-[2rem] sm:mt-6;
+  }
+
+  /* Moon note beside the buttons, so the text covers less of the photo */
+  @media (min-width: 1024px) {
+    .hero-content {
+      @apply grid grid-cols-[auto_1fr] items-center gap-x-10;
+    }
+    .hero h1,
+    .hero-sub {
+      @apply col-span-2;
+    }
+  }
+
+  /* Phones: the photo gets the top of the screen to itself, the text follows below */
+  @media (max-width: 639px) {
+    .hero {
+      --photo: clamp(340px, 62svh, 560px);
+      @apply min-h-0 items-start bg-[#050d0f];
+      padding-top: calc(var(--photo) - 4.5rem);
+    }
+    .hero-photo {
+      height: var(--photo);
+    }
+    .hero::after {
+      bottom: auto;
+      height: calc(var(--photo) + 1px);
+      background:
+        linear-gradient(180deg, rgba(4, 8, 13, 0.55), transparent 24%),
+        linear-gradient(0deg, #050d0f 1%, rgba(5, 13, 15, 0.75) 12%, transparent 32%);
+    }
+    .hero-content {
+      @apply flex flex-col;
+    }
+    /* Buttons before the longer text, so they stay on the first screen */
+    .hero-ctas {
+      @apply order-1 mt-6;
+    }
+    .hero-sub {
+      @apply order-2 mt-7;
+    }
+    .hero-moon {
+      @apply order-3 mt-7;
+    }
   }
 
   /* What you'll see */
