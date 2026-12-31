@@ -13,6 +13,7 @@ export interface Props {
 }
 
 const { noMarginTop = false } = Astro.props;
+const { instagram } = settings.socials;
 ---
 
 <footer class:list={["site-footer", { "mt-auto": !noMarginTop }]}>
@@ -45,6 +46,13 @@ const { noMarginTop = false } = Astro.props;
           CONTACT.phone && (
             <li>
               <a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a>
+            </li>
+          )
+        }
+        {
+          instagram && (
+            <li>
+              <a href={instagram}>Instagram</a>
             </li>
           )
         }
