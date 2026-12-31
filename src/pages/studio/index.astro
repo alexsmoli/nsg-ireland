@@ -1,0 +1,533 @@
+---
+import { getCollection } from "astro:content";
+import { SITE } from "@config";
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import { getStudioPhotoData } from "../../studio/photos";
+
+const photos = await getStudioPhotoData();
+const guides = (await getCollection("guides"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ slug, data }) => ({
+    photo: photos.some(p => p.id === `guide-${slug}`) ? `guide-${slug}` : "",
+    name: data.name,
+    location: data.location,
+    languages: data.languages.join(" & "),
+  }));
+const data = JSON.stringify({ photos, guides }).replace(/</g, "\\u003c");
+
+const templates = [
+  ["place", "A place"],
+  ["guide", "A guide"],
+  ["question", "A question"],
+  ["tip", "A tip"],
+  ["invite", "An invitation"],
+  ["date", "A date"],
+];
+const schemes = ["night", "night700", "forest", "aurora", "star", "mist"];
+const accents = ["aurora", "star", "white", "night", "forest"];
+const positions = [
+  ["top", "Top"],
+  ["middle", "Middle"],
+  ["bottom", "Bottom"],
+];
+const fields = [
+  ["headline", "Headline", "Press Enter for a new line. Two lines work best."],
+  ["date", "Date", ""],
+  ["name", "Name", ""],
+  ["location", "Place", ""],
+  ["languages", "Languages", ""],
+  ["body", "Text", ""],
+  ["label", "Small label", ""],
+  ["cta", "Call to action", ""],
+  ["url", "Web address", ""],
+];
+const multiline = ["headline", "body"];
+---
+
+<Layout
+  title={`Instagram studio | ${SITE.title}`}
+  description="Create Instagram posts and stories in the Night Sky Guides Ireland style."
+  noindex
+>
+  <Header />
+  <main id="main-content" class="container-wide py-10 sm:py-14">
+    <h1 class="text-4xl font-extrabold text-white sm:text-5xl">
+      Instagram studio
+    </h1>
+    <form id="gate" class="gate" hidden>
+      <label class="field">
+        <span>Password</span>
+        <input
+          id="gate-input"
+          type="password"
+          autocomplete="current-password"
+          autocapitalize="none"
+          required
+          aria-describedby="gate-error"
+        />
+      </label>
+      <button type="submit" class="btn-primary">Open the studio</button>
+      <p id="gate-error" class="warnings" role="alert"></p>
+    </form>
+    <noscript
+      ><p class="mt-6">
+        Please turn on JavaScript to use the studio.
+      </p></noscript
+    >
+
+    <div id="inside" hidden>
+      <p class="mt-3 max-w-2xl text-lg text-white/80">
+        Pick a layout, change the words and the photo, then download a PNG for
+        Instagram.
+      </p>
+
+      <div id="studio" class="studio" data-format="post">
+        <script
+          id="studio-data"
+          type="application/json"
+          is:inline
+          set:html={data}
+        />
+
+        <div class="choose">
+          <div class="segmented" role="group" aria-label="Format">
+            <button type="button" data-format="post" aria-pressed="true"
+              >Post</button
+            >
+            <button type="button" data-format="story" aria-pressed="false"
+              >Story</button
+            >
+          </div>
+          <h2>Layout</h2>
+          <div class="templates" role="group" aria-label="Layout">
+            {
+              templates.map(([id, name]) => (
+                <button type="button" data-template={id} aria-pressed="false">
+                  <canvas width="270" height="338" aria-hidden="true" />
+                  <span>{name}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="frame">
+            <canvas id="preview" role="img" aria-label="Preview of your image"
+            ></canvas>
+            <div id="sticker" hidden>Link sticker</div>
+            <div id="safe-top" class="safe"></div>
+            <div id="safe-bottom" class="safe"></div>
+          </div>
+          <p id="warnings" class="warnings" role="status"></p>
+          <div class="export">
+            <label class="size">
+              <span>Size</span>
+              <select id="size">
+                <option value="2" data-name="High resolution" selected></option>
+                <option value="1" data-name="Instagram size"></option>
+              </select>
+            </label>
+            <button type="button" id="download" class="btn-primary"
+              >Download PNG</button
+            >
+            <button type="button" id="share" class="btn-ghost" hidden
+              >Share or save</button
+            >
+          </div>
+          <p id="status" class="note" role="status"></p>
+        </div>
+
+        <div class="edit">
+          <h2>Content</h2>
+          <label id="guide-field" class="field">
+            <span>Guide</span>
+            <select id="guide-select">
+              <option value="-1" disabled>Choose a guide</option>
+              {
+                guides.map((guide, i) => (
+                  <option value={i}>{guide.name}</option>
+                ))
+              }
+            </select>
+          </label>
+          <div class="fields">
+            {
+              fields.map(([key, label, hint]) => (
+                <label class="field" data-field={key}>
+                  <span>{label}</span>
+                  {multiline.includes(key) ? (
+                    <textarea rows={key === "headline" ? 2 : 3} />
+                  ) : (
+                    <input type="text" />
+                  )}
+                  {hint && <small>{hint}</small>}
+                </label>
+              ))
+            }
+          </div>
+
+          <div id="photo-fields">
+            <h2>Photo</h2>
+            <div class="photos" role="group" aria-label="Photo">
+              {
+                photos.map(photo => (
+                  <button
+                    type="button"
+                    data-photo={photo.id}
+                    aria-pressed="false"
+                    title={photo.label}
+                  >
+                    <img
+                      src={photo.thumb}
+                      alt={photo.label}
+                      loading="lazy"
+                      width="96"
+                      height="96"
+                    />
+                  </button>
+                ))
+              }
+            </div>
+            <label class="upload btn-ghost">
+              Use your own photo
+              <input id="upload" type="file" accept="image/*" />
+            </label>
+            <p class="note">
+              Your photo stays on this device. Nothing is uploaded.
+            </p>
+            <p id="credit" class="note" hidden></p>
+            <div class="ranges">
+              <label
+                ><span>Left / right</span><input
+                  id="range-x"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="any"
+                /></label
+              >
+              <label
+                ><span>Up / down</span><input
+                  id="range-y"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="any"
+                /></label
+              >
+              <label
+                ><span>Zoom</span><input
+                  id="range-zoom"
+                  type="range"
+                  min="100"
+                  max="300"
+                /></label
+              >
+              <label id="shade-field"
+                ><span>Darken photo</span><input
+                  id="range-shade"
+                  type="range"
+                  min="0"
+                  max="70"
+                /></label
+              >
+            </div>
+            <p class="note">You can also drag the photo in the preview.</p>
+          </div>
+
+          <h2>Look</h2>
+          <div
+            id="position-field"
+            class="option"
+            role="group"
+            aria-labelledby="position-title"
+          >
+            <h3 id="position-title">Text position</h3>
+            <div class="schemes plain">
+              {
+                positions.map(([id, name]) => (
+                  <button type="button" data-position={id} aria-pressed="false">
+                    {name}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+          <div
+            id="scheme-field"
+            class="option"
+            role="group"
+            aria-labelledby="scheme-title"
+          >
+            <h3 id="scheme-title">Background</h3>
+            <div class="schemes">
+              {
+                schemes.map(id => (
+                  <button type="button" data-scheme={id} aria-pressed="false" />
+                ))
+              }
+            </div>
+          </div>
+          <div class="option" role="group" aria-labelledby="accent-title">
+            <h3 id="accent-title">Accent colour</h3>
+            <div class="schemes">
+              {
+                accents.map(id => (
+                  <button type="button" data-accent={id} aria-pressed="false" />
+                ))
+              }
+            </div>
+          </div>
+          <label class="check"
+            ><input id="show-logo" type="checkbox" checked /> Show the logo</label
+          >
+          <div id="story-note" hidden>
+            <label class="check"
+              ><input id="show-safe" type="checkbox" /> Show the areas Instagram
+              covers (preview only)</label
+            >
+          </div>
+          <p id="sticker-note" class="note" hidden>
+            Add Instagram's link sticker in the marked space. Text: “Find your
+            guide”, link: nightskyguidesireland.ie/#guides. The marking is not
+            part of the PNG.
+          </p>
+          <p id="guide-note" class="note" hidden>
+            Let the guide check the details before you post.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .gate {
+    @apply mt-8 flex max-w-sm flex-col items-start gap-4 pb-24;
+  }
+  .gate .field {
+    @apply w-full;
+  }
+  .gate .warnings {
+    @apply mt-0 text-left;
+  }
+  .gate[hidden] {
+    display: none;
+  }
+  .studio {
+    @apply mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:grid-rows-[auto_1fr];
+  }
+  .studio :global([hidden]) {
+    display: none !important;
+  }
+  h2 {
+    @apply mb-3 mt-8 text-xl font-bold text-white;
+  }
+  .edit > h2:first-child {
+    @apply mt-0;
+  }
+  .segmented {
+    @apply inline-flex rounded-full border border-white/20 p-1;
+  }
+  .segmented button {
+    @apply min-h-[44px] min-w-[7rem] rounded-full px-6 font-display font-semibold text-white/80 hover:text-white;
+  }
+  .segmented button[aria-pressed="true"] {
+    @apply bg-star text-night-950;
+  }
+
+  .templates {
+    @apply grid grid-cols-3 gap-2 sm:grid-cols-6;
+  }
+  .templates button {
+    @apply rounded-xl border-2 border-transparent p-1.5 text-sm text-white/80 hover:text-white;
+  }
+  .templates button[aria-pressed="true"] {
+    @apply border-star text-white;
+  }
+  .templates canvas {
+    @apply mb-1.5 block h-auto w-full rounded-lg;
+  }
+
+  .stage {
+    @apply lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start;
+  }
+  .frame {
+    @apply relative mx-auto w-fit overflow-hidden rounded-lg ring-1 ring-white/15;
+  }
+  #preview {
+    @apply block h-auto w-auto max-w-full;
+    max-height: min(62svh, 44rem);
+  }
+  #preview:global(.is-draggable) {
+    @apply cursor-grab active:cursor-grabbing;
+    touch-action: none;
+  }
+  #sticker {
+    @apply pointer-events-none absolute flex items-center justify-center rounded-lg border-2 border-dashed border-white/60 text-sm text-white/80;
+  }
+  .safe {
+    @apply pointer-events-none absolute inset-x-0 hidden bg-red-500/30;
+  }
+  #safe-top {
+    @apply top-0;
+  }
+  #safe-bottom {
+    @apply bottom-0;
+  }
+  .studio:global(.show-safe[data-format="story"]) .safe {
+    @apply block;
+  }
+  .warnings {
+    @apply mt-3 text-center text-star empty:hidden;
+  }
+  .export {
+    @apply mt-5 flex flex-wrap items-end justify-center gap-3;
+  }
+  .size span {
+    @apply sr-only;
+  }
+  .note {
+    @apply mt-2 text-sm text-white/70 empty:hidden;
+  }
+  .stage .note {
+    @apply break-words text-center;
+  }
+
+  .fields {
+    @apply flex flex-col gap-4;
+  }
+  .field {
+    @apply block;
+  }
+  #guide-field {
+    @apply mb-4;
+  }
+  .field > span,
+  .ranges span {
+    @apply mb-1.5 block text-sm font-semibold text-white/90;
+  }
+  .field small {
+    @apply mt-1 block text-sm text-white/60;
+  }
+  input[type="text"],
+  input[type="password"],
+  textarea,
+  select {
+    @apply block w-full rounded-xl border border-white/25 bg-night-900 px-4 py-2.5 text-base text-white;
+  }
+  .size select {
+    @apply min-h-[48px] w-auto rounded-full;
+  }
+
+  .photos {
+    @apply grid grid-cols-6 gap-2 sm:grid-cols-8 lg:grid-cols-7;
+  }
+  .photos button {
+    @apply overflow-hidden rounded-lg border-2 border-transparent opacity-80 hover:opacity-100;
+  }
+  .photos button[aria-pressed="true"] {
+    @apply border-star opacity-100;
+  }
+  .photos img {
+    @apply block aspect-square w-full object-cover;
+  }
+  .upload {
+    @apply relative mt-4 cursor-pointer;
+  }
+  .upload input {
+    @apply absolute inset-0 cursor-pointer opacity-0;
+  }
+  .upload:focus-within {
+    outline: 2px solid rgb(244 199 107);
+    outline-offset: 3px;
+  }
+  .ranges {
+    @apply mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2;
+  }
+  input[type="range"] {
+    @apply h-8 w-full accent-star;
+  }
+
+  .schemes {
+    @apply flex flex-wrap gap-2;
+  }
+  .schemes button {
+    @apply inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 px-4 text-sm text-white/85;
+  }
+  .option {
+    @apply mt-5;
+  }
+  h3 {
+    @apply mb-2 font-sans text-sm font-semibold tracking-normal text-white/90;
+  }
+  .plain button::before {
+    display: none;
+  }
+  .schemes:not(.plain) button::before {
+    content: "";
+    @apply h-5 w-5 rounded-full border border-white/40;
+    background: var(--swatch);
+  }
+  .schemes button[aria-pressed="true"] {
+    @apply border-star text-white;
+  }
+  .check {
+    @apply mt-4 flex min-h-[44px] items-center gap-3 text-white/90;
+  }
+  .check input {
+    @apply h-5 w-5 accent-star;
+  }
+</style>
+
+<script>
+  // Keeps casual visitors out. This is not real protection: the page is static, so
+  // everything on it can be found in its files. Never put anything secret here.
+  const HASH =
+    "921a95e8b614f668981d9eee4d24a3ffdb6821162246bb8036f73f4fd7d20564";
+  const KEY = "nsg-studio";
+
+  const gate = document.querySelector("#gate") as HTMLFormElement;
+  const input = document.querySelector("#gate-input") as HTMLInputElement;
+  const error = document.querySelector("#gate-error") as HTMLElement;
+
+  const hash = async (text: string) => {
+    const bytes = new TextEncoder().encode(text.trim().toLowerCase());
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return [...new Uint8Array(digest)]
+      .map(byte => byte.toString(16).padStart(2, "0"))
+      .join("");
+  };
+  const open = async () => {
+    gate.hidden = true;
+    (document.querySelector("#inside") as HTMLElement).hidden = false;
+    await import("../../studio/studio");
+  };
+  // Some browsers block storage; the password is then asked for every time
+  const remember = (value?: string) => {
+    try {
+      if (value) localStorage.setItem(KEY, value);
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  };
+
+  gate.addEventListener("submit", async event => {
+    event.preventDefault();
+    if ((await hash(input.value)) === HASH) {
+      remember(HASH);
+      open();
+    } else {
+      error.textContent = "That password isn't right. Please try again.";
+      input.select();
+    }
+  });
+
+  if (remember() === HASH) open();
+  else gate.hidden = false;
+</script>

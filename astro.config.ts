@@ -19,7 +19,8 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     react(),
-    sitemap(),
+    // The Instagram studio is an internal tool
+    sitemap({ filter: page => !page.includes("/studio/") }),
   ],
   markdown: {
     remarkPlugins: [
