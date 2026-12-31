@@ -9,7 +9,7 @@ contact:
   instagram: https://www.instagram.com/morrisontours?utm_source=qr&fqnt=c3RjemRkY3cwejZo
   website: https://www.facebook.com/share/p/1EkW3omtYh/
 lat: 52.106197
-lng: -9.7843
+lng: -9.786788
 order: 11
 placeholder: true
 ---
