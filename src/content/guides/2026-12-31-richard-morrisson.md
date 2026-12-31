@@ -1,5 +1,5 @@
 ---
-name: Richard Morrisson
+name: Richard Morrison
 location: Killorglin, Co. Kerry
 languages:
   - English
