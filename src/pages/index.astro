@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
+import KerrySky from "@components/KerrySky.astro";
 import MoonTonight from "@components/MoonTonight.astro";
 import GuideMap from "@components/GuideMap.astro";
 import { getInstagramPosts } from "@utils/instagram";
@@ -34,6 +35,7 @@ const guidesText = home.guides;
         style={`object-position: ${PHOTOS.hero.position}`}
         fetchpriority="high"
       />
+      <KerrySky />
       <div class="container-wide hero-content">
         <h1>{hero.title}</h1>
         <p class="hero-sub">{hero.subtitle}</p>
